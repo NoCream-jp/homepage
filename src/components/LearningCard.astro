@@ -52,9 +52,9 @@ const initials = initialsOf(String(title));
   data-logo={String(logoSrc ?? rawLogo ?? "")}
   data-id={item.id}
 >
-  <div class="flex items-start gap-3">
+  <div class="flex h-full items-start gap-3">
     <div
-      class="bg-surface-muted flex size-12 shrink-0 items-center justify-center rounded-xl border border-(--site-border) p-2.5"
+      class="bg-surface-muted flex size-12 h-full shrink-0 items-center justify-center rounded-xl border border-(--site-border) p-2.5"
     >
       {
         logoSrc ? (
@@ -85,14 +85,14 @@ const initials = initialsOf(String(title));
       }
     </div>
 
-    <div class="min-w-0 flex-1 pt-0.5">
-      <h3
+    <div class="h-full min-w-0 flex-1">
+      <div
         id={`learning-title-${item.id}`}
-        class="text-primary line-clamp-2 text-base leading-5 font-semibold"
+        class="text-primary flex h-full items-center text-base"
         title={String(title)}
       >
         {title}
-      </h3>
+      </div>
     </div>
   </div>
 </article>
