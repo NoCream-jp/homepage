@@ -1,5 +1,5 @@
 ---
-title: "AtCoder緑色達成"
+title: "AtCoder 緑色達成"
 date: 2026-01-04
 description: "AtCoder rate point over 800 (緑色コーダー) を達成"
 ---
