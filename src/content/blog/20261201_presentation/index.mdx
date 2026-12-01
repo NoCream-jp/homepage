@@ -38,7 +38,13 @@ import SlideGallery from "../../../components/SlideGallery.astro";
 
 以下に、資料のプレビューを置いておきます。Claudeに作らせて手直ししました。このレベルならもういつでもいくらでも作れるようになってしまいましたね。
 
-<SlideGallery src="/pdfs/2026_12_01_presentation.pdf" maxHeight="400px" />
+<div class="flex w-full flex-col items-center justify-center">
+  <SlideGallery
+    src="/pdfs/2026_12_01_presentation.pdf"
+    maxHeight="400px"
+    maxWidth="800px"
+  />
+</div>
 
 ### 関連リンク
 

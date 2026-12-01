@@ -4,14 +4,16 @@ import ChevronButton from "./ChevronButton.astro";
 interface Props {
   src: string;
   maxHeight?: string;
+  maxWidth?: string;
 }
 
-const { src, maxHeight } = Astro.props;
+const { src, maxHeight, maxWidth } = Astro.props;
 ---
 
 <slide-gallery
   class="relative my-3 flex aspect-4/3 w-full flex-col overflow-hidden rounded-xl border border-(--site-border) bg-black md:aspect-video"
   style={maxHeight ? `max-height: ${maxHeight};` : undefined}
+  style={maxWidth ? `max-width: ${maxWidth};` : undefined}
   data-src={src}
 >
   {/* トップUI */}
