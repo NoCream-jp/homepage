@@ -1,0 +1,424 @@
+---
+import ChevronButton from "./ChevronButton.astro";
+
+interface Props {
+  src: string;
+  maxHeight?: string;
+}
+
+const { src, maxHeight } = Astro.props;
+---
+
+<slide-gallery
+  class="relative my-3 flex aspect-4/3 w-full flex-col overflow-hidden rounded-xl border border-(--site-border) bg-black md:aspect-video"
+  style={maxHeight ? `max-height: ${maxHeight};` : undefined}
+  data-src={src}
+>
+  {/* トップUI */}
+  <div
+    class="pointer-events-none absolute top-4 right-0 left-0 z-30 flex items-start justify-between px-4"
+  >
+    {/* ページカウンター */}
+    <div
+      data-counter
+      class="pointer-events-auto rounded-full px-3 py-1 text-xs font-bold text-white"
+      aria-live="polite"
+      hidden
+    >
+      <span data-current-index>1</span> /
+      <span data-total>0</span>
+    </div>
+
+    {/* 拡大ボタン */}
+    <button
+      type="button"
+      data-expand
+      class="pointer-events-auto ml-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white transition-all hover:text-white/80 disabled:opacity-30"
+      aria-label="スライドを拡大する"
+      disabled
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="h-4 w-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
+        ></path>
+      </svg>
+    </button>
+  </div>
+
+  {/* スライドコンテナ */}
+  <div class="relative h-full min-h-0 w-full">
+    {/* アンビエント背景層 */}
+    <canvas
+      data-background
+      class="pointer-events-none absolute inset-0 h-full w-full scale-[1.6] object-cover opacity-80 mix-blend-screen blur-xs saturate-200"
+      aria-hidden="true"
+      hidden></canvas>
+
+    {/* 背景黒のオーバーレイ */}
+    <div
+      class="pointer-events-none absolute inset-0 bg-black/20"
+      aria-hidden="true"
+    >
+    </div>
+
+    {/* メインスライド */}
+    <canvas
+      data-slide
+      class="relative z-10 h-full w-full object-contain px-4 py-12 drop-shadow-2xl md:px-8"
+      role="img"
+      aria-label="PDF slide"
+      hidden></canvas>
+
+    {/* 読み込み・エラー表示 */}
+    <div
+      data-status
+      class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center text-xs font-medium tracking-wider text-white/60 uppercase"
+      aria-live="polite"
+    >
+      Loading PDF...
+    </div>
+  </div>
+
+  {/* 上下ボタン */}
+  <div
+    class="absolute top-1/2 right-4 z-20 flex -translate-y-1/2 flex-col gap-2"
+  >
+    <ChevronButton
+      direction="up"
+      data-previous
+      class="h-10 w-10 cursor-pointer transition-colors hover:border-(--site-border-strong) hover:text-zinc-600"
+      aria-label="前のスライドを見る"
+      disabled
+      hidden
+    />
+
+    <ChevronButton
+      direction="down"
+      data-next
+      class="h-10 w-10 cursor-pointer transition-colors hover:border-(--site-border-strong) hover:text-zinc-600"
+      aria-label="次のスライドを見る"
+      disabled
+      hidden
+    />
+  </div>
+
+  {/* ライトボックス */}
+  <dialog
+    data-lightbox
+    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center bg-black/80 p-0 text-white backdrop-blur-xl open:flex"
+    aria-label="Expanded slide"
+  >
+    <button
+      type="button"
+      data-close-lightbox
+      class="absolute top-6 right-6 z-50 cursor-pointer rounded-full p-2 text-white transition-colors hover:text-white/80"
+      aria-label="閉じる"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="h-6 w-6"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <canvas
+      data-lightbox-canvas
+      class="h-auto max-h-[90vh] w-auto max-w-[90vw] object-contain drop-shadow-2xl"
+      role="img"
+      aria-label="Expanded slide"></canvas>
+  </dialog>
+</slide-gallery>
+
+<script>
+  import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
+
+  import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+  // PDF.jsのWorkerを設定
+  GlobalWorkerOptions.workerSrc = workerUrl;
+
+  class SlideGallery extends HTMLElement {
+    private cleanup?: () => void;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+
+      const src = this.dataset.src;
+
+      // UI要素の取得
+      const canvas = this.querySelector<HTMLCanvasElement>("[data-slide]")!;
+
+      const background =
+        this.querySelector<HTMLCanvasElement>("[data-background]")!;
+
+      const counter = this.querySelector<HTMLElement>("[data-counter]")!;
+
+      const currentIndex = this.querySelector<HTMLElement>(
+        "[data-current-index]"
+      )!;
+
+      const totalIndex = this.querySelector<HTMLElement>("[data-total]")!;
+
+      const status = this.querySelector<HTMLElement>("[data-status]")!;
+
+      const nextBtn = this.querySelector<HTMLButtonElement>("[data-next]")!;
+
+      const previousBtn =
+        this.querySelector<HTMLButtonElement>("[data-previous]")!;
+
+      const expandBtn = this.querySelector<HTMLButtonElement>("[data-expand]")!;
+
+      const lightbox =
+        this.querySelector<HTMLDialogElement>("[data-lightbox]")!;
+
+      const lightboxCanvas = this.querySelector<HTMLCanvasElement>(
+        "[data-lightbox-canvas]"
+      )!;
+
+      const closeLightboxBtn = this.querySelector<HTMLButtonElement>(
+        "[data-close-lightbox]"
+      )!;
+
+      if (!src) {
+        status.textContent = "No PDF";
+        return;
+      }
+
+      const controller = new AbortController();
+      const { signal } = controller;
+
+      // PDFファイルを読み込む
+      const loadingTask = getDocument({
+        url: src,
+      });
+
+      // コンポーネント削除時の後処理
+      this.cleanup = () => {
+        controller.abort();
+
+        if (lightbox.open) {
+          lightbox.close();
+        }
+
+        void loadingTask.destroy().catch(() => {});
+      };
+
+      // Canvasの内容を別のCanvasへコピーする
+      const copyCanvas = (
+        source: HTMLCanvasElement,
+        destination: HTMLCanvasElement,
+        maxWidth = source.width
+      ) => {
+        const scale = Math.min(1, maxWidth / source.width);
+
+        destination.width = Math.round(source.width * scale);
+        destination.height = Math.round(source.height * scale);
+
+        const context = destination.getContext("2d");
+
+        context?.drawImage(source, 0, 0, destination.width, destination.height);
+      };
+
+      const initialize = async () => {
+        try {
+          const pdf = await loadingTask.promise;
+
+          if (signal.aborted) return;
+
+          const total = pdf.numPages;
+
+          let currentPage = 1;
+          let rendering = false;
+          let hasRendered = false;
+
+          totalIndex.textContent = String(total);
+
+          // 複数ページの場合のみ操作ボタンを表示
+          counter.hidden = total <= 1;
+          nextBtn.hidden = total <= 1;
+          previousBtn.hidden = total <= 1;
+
+          // 指定ページを描画
+          const showPage = async (pageNumber: number) => {
+            if (rendering || signal.aborted) return;
+
+            rendering = true;
+
+            nextBtn.disabled = true;
+            previousBtn.disabled = true;
+            expandBtn.disabled = true;
+
+            status.textContent = "Loading slide...";
+            status.hidden = false;
+
+            try {
+              const page = await pdf.getPage(pageNumber);
+
+              if (signal.aborted) return;
+
+              // 拡大表示でも十分な解像度を確保する
+              const baseViewport = page.getViewport({
+                scale: 1,
+              });
+
+              const scale = Math.min(
+                3,
+                2400 / Math.max(baseViewport.width, baseViewport.height)
+              );
+
+              const viewport = page.getViewport({
+                scale,
+              });
+
+              // 描画途中のCanvasを表示しないようにする
+              const temporaryCanvas = document.createElement("canvas");
+
+              temporaryCanvas.width = Math.ceil(viewport.width);
+              temporaryCanvas.height = Math.ceil(viewport.height);
+
+              const context = temporaryCanvas.getContext("2d");
+
+              if (!context) {
+                throw new Error("Canvas context unavailable");
+              }
+
+              // PDFの指定ページをCanvasに描画
+              await page.render({
+                canvas: temporaryCanvas,
+                canvasContext: context,
+                viewport,
+              }).promise;
+
+              if (signal.aborted) return;
+
+              // メインスライドへ反映
+              copyCanvas(temporaryCanvas, canvas);
+
+              // アンビエント背景へ反映
+              // 背景はぼかすため低解像度で十分
+              copyCanvas(temporaryCanvas, background, 320);
+
+              currentPage = pageNumber;
+              currentIndex.textContent = String(currentPage);
+
+              canvas.setAttribute(
+                "aria-label",
+                `Slide ${currentPage} of ${total}`
+              );
+
+              canvas.hidden = false;
+              background.hidden = false;
+              status.hidden = true;
+
+              hasRendered = true;
+            } catch (error) {
+              if (signal.aborted) return;
+
+              console.error("Slide rendering failed:", error);
+
+              status.textContent = "Failed to render slide";
+              status.hidden = false;
+            } finally {
+              rendering = false;
+
+              if (!signal.aborted) {
+                nextBtn.disabled = total <= 1;
+                previousBtn.disabled = total <= 1;
+                expandBtn.disabled = !hasRendered;
+              }
+            }
+          };
+
+          // Next
+          nextBtn.addEventListener(
+            "click",
+            () => {
+              const nextPage = (currentPage % total) + 1;
+              void showPage(nextPage);
+            },
+            { signal }
+          );
+
+          // Prev
+          previousBtn.addEventListener(
+            "click",
+            () => {
+              const previousPage = ((currentPage - 2 + total) % total) + 1;
+
+              void showPage(previousPage);
+            },
+            { signal }
+          );
+
+          // ライトボックスを開く
+          expandBtn.addEventListener(
+            "click",
+            () => {
+              if (!hasRendered) return;
+
+              copyCanvas(canvas, lightboxCanvas);
+
+              lightbox.showModal();
+            },
+            { signal }
+          );
+
+          // ライトボックスを閉じる
+          closeLightboxBtn.addEventListener("click", () => lightbox.close(), {
+            signal,
+          });
+
+          // 背景クリックで閉じる
+          lightbox.addEventListener(
+            "click",
+            (event) => {
+              if (event.target === lightbox) {
+                lightbox.close();
+              }
+            },
+            { signal }
+          );
+
+          // 最初のページを表示
+          await showPage(1);
+        } catch (error) {
+          if (signal.aborted) return;
+
+          console.error("PDF loading failed:", error);
+
+          status.textContent = "Failed to load PDF";
+          status.hidden = false;
+        }
+      };
+
+      void initialize();
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+      this.cleanup = undefined;
+    }
+  }
+
+  // カスタム要素として登録
+  if (!customElements.get("slide-gallery")) {
+    customElements.define("slide-gallery", SlideGallery);
+  }
+</script>
