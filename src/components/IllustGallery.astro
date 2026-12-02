@@ -2,6 +2,7 @@
 interface Props {
   images?: any[];
   maxHeight?: string;
+  maxWidth?: string;
 }
 
 interface GalleryImage {
@@ -9,7 +10,7 @@ interface GalleryImage {
   href?: string;
 }
 
-const { images = [], maxHeight } = Astro.props;
+const { images = [], maxHeight, maxWidth } = Astro.props;
 
 // 空データを除外し、パス文字列を抽出した配列を作成
 const safeImages = images
@@ -25,6 +26,7 @@ const safeImages = images
 <div
   class="illustration-viewer relative my-3 flex aspect-4/3 w-full flex-col overflow-hidden rounded-xl border border-(--site-border) bg-black md:aspect-video"
   style={maxHeight ? `max-height: ${maxHeight};` : undefined}
+  style={maxWidth ? `max-width: ${maxWidth};` : undefined}
   data-total={safeImages.length}
 >
   {

@@ -89,12 +89,16 @@ const AIItems = [
         <div class="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto">
           <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
             <h2>Article</h2>
-            <IllustGallery images={ArticleItems} maxHeight="350px" />
+            <div class="flex w-full flex-col items-center justify-center">
+              <IllustGallery images={ArticleItems} maxWidth="700px"/>
+            </div>
           </section>
           <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
             <h2>gallery (AI illusts)</h2>
             <!-- <ImageStack images={items} maxWidth="400px" /> -->
-            <IllustGallery images={AIItems} maxHeight="350px" />
+            <div class="flex w-full flex-col items-center justify-center">
+              <IllustGallery images={AIItems} maxWidth="700px"/>
+            </div>
           </section>
         </div>
       </main>
