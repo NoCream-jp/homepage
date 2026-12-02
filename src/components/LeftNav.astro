@@ -21,7 +21,7 @@ const isActive = (href: string) => {
 <div
   id="leftnav"
   data-leftnav-panel
-  class="flex h-full max-w-130 flex-col justify-center gap-4"
+  class="flex h-full w-full flex-col justify-center gap-4"
 >
   <div class="flex items-center justify-between gap-5">
     <!-- ナビゲーション部分 -->
@@ -113,7 +113,9 @@ const isActive = (href: string) => {
   </div>
 
   <!-- 名刺部分 -->
-  <div class="hidden lg:block">
+  <div
+    class="bg-surface-muted hidden w-full rounded-2xl px-5 py-10 lg:flex lg:flex-col lg:items-center lg:justify-center"
+  >
     <BuisinessCard
       name="Minato Hayashi"
       birthYear="2003"
