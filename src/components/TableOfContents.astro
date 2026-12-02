@@ -1,0 +1,196 @@
+---
+interface TocItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  items: TocItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <aside
+      class="hidden min-h-0 w-48 shrink-0 lg:block xl:w-56"
+      data-article-toc
+      aria-label="記事内目次"
+    >
+      <nav class="sticky top-0 max-h-full overflow-y-auto pt-4 pl-4">
+        <ol class="space-y-1">
+          {items.map((item) => (
+            <li class:list={[item.depth === 3 && "ml-3"]}>
+              <a
+                href={`#${item.slug}`}
+                class="block rounded-md border border-transparent bg-transparent px-3 py-1 text-xs leading-5 font-medium wrap-break-word text-(--site-text-secondary) hover:text-(--site-text-primary)"
+                data-toc-link
+                data-toc-target={item.slug}
+              >
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </aside>
+  )
+}
+
+<script>
+  let cleanup: (() => void) | undefined;
+
+  const setupTableOfContents = () => {
+    const toc = document.querySelector("[data-article-toc]");
+
+    if (!(toc instanceof HTMLElement)) {
+      cleanup?.();
+      cleanup = undefined;
+      return;
+    }
+
+    if (toc.dataset.initialized === "true") return;
+
+    cleanup?.();
+    cleanup = undefined;
+    toc.dataset.initialized = "true";
+
+    const scrollContainer = document.querySelector("#article-scroll-container");
+
+    if (!(scrollContainer instanceof HTMLElement)) return;
+
+    const linkNodes = Array.from(
+      toc.querySelectorAll("[data-toc-link]")
+    ).filter(
+      (link): link is HTMLAnchorElement => link instanceof HTMLAnchorElement
+    );
+    const headingNodes = linkNodes
+      .map((link) => document.getElementById(link.dataset.tocTarget ?? ""))
+      .filter(
+        (heading): heading is HTMLElement => heading instanceof HTMLElement
+      );
+
+    if (linkNodes.length === 0 || headingNodes.length === 0) return;
+
+    const activeClasses = ["text-(--site-accent)", "font-semibold"];
+    const inactiveClasses = ["text-(--site-text-secondary)", "font-medium"];
+
+    const setActive = (activeIds: Set<string>) => {
+      const primaryActiveId = activeIds.values().next().value;
+
+      linkNodes.forEach((link) => {
+        const targetId = link.dataset.tocTarget ?? "";
+        const isActive = activeIds.has(targetId);
+
+        activeClasses.forEach((className) => {
+          link.classList.toggle(className, isActive);
+        });
+        inactiveClasses.forEach((className) => {
+          link.classList.toggle(className, !isActive);
+        });
+        link.style.borderColor = isActive
+          ? "var(--site-border)"
+          : "transparent";
+
+        if (isActive && targetId === primaryActiveId) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateActive = () => {
+      const containerRect = scrollContainer.getBoundingClientRect();
+      const visibleIds = new Set(
+        headingNodes
+          .filter((heading) => {
+            const headingRect = heading.getBoundingClientRect();
+
+            return (
+              headingRect.top < containerRect.bottom &&
+              headingRect.bottom > containerRect.top
+            );
+          })
+          .map((heading) => heading.id)
+      );
+
+      if (visibleIds.size > 0) {
+        setActive(visibleIds);
+        return;
+      }
+
+      const activationLine = containerRect.top + 48;
+      let fallbackId = headingNodes[0]?.id ?? "";
+
+      headingNodes.forEach((heading) => {
+        if (heading.getBoundingClientRect().top <= activationLine) {
+          fallbackId = heading.id;
+        }
+      });
+
+      setActive(fallbackId ? new Set([fallbackId]) : new Set());
+    };
+
+    let frame = 0;
+    const scheduleUpdate = () => {
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActive();
+      });
+    };
+
+    const handleLinkClick = (event: Event) => {
+      const link = event.currentTarget;
+
+      if (!(link instanceof HTMLAnchorElement)) return;
+
+      const target = document.getElementById(link.dataset.tocTarget ?? "");
+
+      if (!(target instanceof HTMLElement)) return;
+
+      event.preventDefault();
+
+      if (target.closest("#article-scroll-container")) {
+        const top =
+          target.getBoundingClientRect().top -
+          scrollContainer.getBoundingClientRect().top +
+          scrollContainer.scrollTop -
+          16;
+
+        scrollContainer.scrollTo({ top, behavior: "smooth" });
+      } else {
+        scrollContainer.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      history.replaceState(null, "", `#${target.id}`);
+      setActive(new Set([target.id]));
+    };
+
+    linkNodes.forEach((link) => {
+      link.addEventListener("click", handleLinkClick);
+    });
+    scrollContainer.addEventListener("scroll", scheduleUpdate, {
+      passive: true,
+    });
+    window.addEventListener("resize", scheduleUpdate);
+    updateActive();
+
+    cleanup = () => {
+      linkNodes.forEach((link) => {
+        link.removeEventListener("click", handleLinkClick);
+      });
+      scrollContainer.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+
+      if (frame) cancelAnimationFrame(frame);
+    };
+  };
+
+  setupTableOfContents();
+  document.addEventListener("astro:page-load", setupTableOfContents);
+</script>
