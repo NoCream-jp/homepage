@@ -6,6 +6,7 @@ import ImageStack from "../components/ImageStack.astro";
 import LeftNav from "../components/LeftNav.astro";
 import NotificationStrip from "../components/NotificationStrip.astro";
 import IllustGallery from "../components/IllustGallery.astro";
+import SlideGallery from "../components/SlideGallery.astro";
 
 const title = "Minato Hayashi";
 const description = "Minato Hayashi's portfolio and blog";
@@ -59,14 +60,8 @@ const ArticleItems = [
   },
 ];
 
-// AIイラストのギャラリー展示用画像
-const AIItems = [
-  { src: "/images/gallery/orange.png" },
-  { src: "/images/gallery/green.png" },
-  { src: "/images/gallery/purple.png" },
-  { src: "/images/gallery/pink.png" },
-  { src: "/images/gallery/white.png" },
-];
+// プレゼンのギャラリー展示用画像
+const SlideItems = "/pdfs/2026_12_01_presentation.pdf";
 ---
 
 <Layout title={title} description={description}>
@@ -94,10 +89,14 @@ const AIItems = [
             </div>
           </section>
           <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
-            <h2>gallery (AI illusts)</h2>
+            <h2>Presentation slide</h2>
             <!-- <ImageStack images={items} maxWidth="400px" /> -->
             <div class="flex w-full flex-col items-center justify-center">
-              <IllustGallery images={AIItems} maxWidth="700px"/>
+              <SlideGallery
+                src={SlideItems}
+                maxHeight="400px"
+                maxWidth="700px"
+              />
             </div>
           </section>
         </div>
