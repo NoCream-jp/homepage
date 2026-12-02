@@ -350,7 +350,14 @@ import "../styles/global.css";
 
       ls: () => {
         print(
-          ["top/", "blog/", "bio/", "work/", "cli/  <- you are here"].join("\n")
+          [
+            "top/",
+            "blog/",
+            "bio/",
+            "work/",
+            "cli/                  <- you are here",
+            "404(other address)/",
+          ].join("\n")
         );
       },
 
@@ -361,6 +368,7 @@ import "../styles/global.css";
           bio: "/bio",
           work: "/work",
           cli: "/cli",
+          404: "/404",
           "..": "/",
           "~": "/",
         };
