@@ -30,30 +30,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
       <span data-current-index>1</span> /
       <span data-total>0</span>
     </div>
-
-    {/* 拡大ボタン */}
-    <button
-      type="button"
-      data-expand
-      class="pointer-events-auto ml-auto flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-white transition-all hover:text-white/80 disabled:opacity-30"
-      aria-label="スライドを拡大する"
-      disabled
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        class="h-4 w-4"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"
-        ></path>
-      </svg>
-    </button>
   </div>
 
   {/* スライドコンテナ */}
@@ -112,40 +88,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
       hidden
     />
   </div>
-
-  {/* ライトボックス */}
-  <dialog
-    data-lightbox
-    class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center bg-black/80 p-0 text-white backdrop-blur-xl open:flex"
-    aria-label="Expanded slide"
-  >
-    <button
-      type="button"
-      data-close-lightbox
-      class="absolute top-6 right-6 z-50 cursor-pointer rounded-full p-2 text-white transition-colors hover:text-white/80"
-      aria-label="閉じる"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        class="h-6 w-6"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M6 18 18 6M6 6l12 12"></path>
-      </svg>
-    </button>
-
-    <canvas
-      data-lightbox-canvas
-      class="h-auto max-h-[90vh] w-auto max-w-[90vw] object-contain drop-shadow-2xl"
-      role="img"
-      aria-label="Expanded slide"></canvas>
-  </dialog>
 </slide-gallery>
 
 <script>
@@ -185,19 +127,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
       const previousBtn =
         this.querySelector<HTMLButtonElement>("[data-previous]")!;
 
-      const expandBtn = this.querySelector<HTMLButtonElement>("[data-expand]")!;
-
-      const lightbox =
-        this.querySelector<HTMLDialogElement>("[data-lightbox]")!;
-
-      const lightboxCanvas = this.querySelector<HTMLCanvasElement>(
-        "[data-lightbox-canvas]"
-      )!;
-
-      const closeLightboxBtn = this.querySelector<HTMLButtonElement>(
-        "[data-close-lightbox]"
-      )!;
-
       if (!src) {
         status.textContent = "No PDF";
         return;
@@ -214,10 +143,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
       // コンポーネント削除時の後処理
       this.cleanup = () => {
         controller.abort();
-
-        if (lightbox.open) {
-          lightbox.close();
-        }
 
         void loadingTask.destroy().catch(() => {});
       };
@@ -248,8 +173,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
 
           let currentPage = 1;
           let rendering = false;
-          let hasRendered = false;
-
           totalIndex.textContent = String(total);
 
           // 複数ページの場合のみ操作ボタンを表示
@@ -265,8 +188,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
 
             nextBtn.disabled = true;
             previousBtn.disabled = true;
-            expandBtn.disabled = true;
-
             status.textContent = "Loading slide...";
             status.hidden = false;
 
@@ -328,8 +249,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
               canvas.hidden = false;
               background.hidden = false;
               status.hidden = true;
-
-              hasRendered = true;
             } catch (error) {
               if (signal.aborted) return;
 
@@ -343,7 +262,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
               if (!signal.aborted) {
                 nextBtn.disabled = total <= 1;
                 previousBtn.disabled = total <= 1;
-                expandBtn.disabled = !hasRendered;
               }
             }
           };
@@ -365,35 +283,6 @@ const { src, maxHeight, maxWidth } = Astro.props;
               const previousPage = ((currentPage - 2 + total) % total) + 1;
 
               void showPage(previousPage);
-            },
-            { signal }
-          );
-
-          // ライトボックスを開く
-          expandBtn.addEventListener(
-            "click",
-            () => {
-              if (!hasRendered) return;
-
-              copyCanvas(canvas, lightboxCanvas);
-
-              lightbox.showModal();
-            },
-            { signal }
-          );
-
-          // ライトボックスを閉じる
-          closeLightboxBtn.addEventListener("click", () => lightbox.close(), {
-            signal,
-          });
-
-          // 背景クリックで閉じる
-          lightbox.addEventListener(
-            "click",
-            (event) => {
-              if (event.target === lightbox) {
-                lightbox.close();
-              }
             },
             { signal }
           );
