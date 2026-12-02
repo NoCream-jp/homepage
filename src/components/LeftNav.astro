@@ -21,7 +21,7 @@ const isActive = (href: string) => {
 <div
   id="leftnav"
   data-leftnav-panel
-  class="flex h-full flex-col justify-center gap-4"
+  class="flex h-full w-full flex-col justify-center gap-4"
 >
   <div class="flex items-center justify-between gap-5">
     <!-- ナビゲーション部分 -->
@@ -113,7 +113,9 @@ const isActive = (href: string) => {
   </div>
 
   <!-- 名刺部分 -->
-  <div class="hidden lg:block">
+  <div
+    class="bg-surface-muted hidden w-full rounded-2xl px-5 py-10 lg:flex lg:flex-col lg:items-center lg:justify-center"
+  >
     <BuisinessCard
       name="Minato Hayashi"
       birthYear="2003"
@@ -124,7 +126,7 @@ const isActive = (href: string) => {
   </div>
 
   <!-- 下部のリンクカードのグリッド部分 -->
-  <div class="hidden w-full max-w-100 grid-cols-2 gap-1 lg:grid">
+  <div class="hidden w-full grid-cols-2 gap-1 lg:grid">
     <LinkCard
       title="GitHub"
       username="NoCream-jp"
@@ -254,7 +256,7 @@ const isActive = (href: string) => {
     const render = () => {
       const shouldCollapse = desktopQuery.matches && collapsed;
 
-      aside.classList.toggle("lg:w-110", !shouldCollapse);
+      aside.classList.toggle("lg:w-1/3", !shouldCollapse);
       aside.classList.toggle("lg:w-9", shouldCollapse);
       aside.classList.toggle("lg:px-5", !shouldCollapse);
       aside.classList.toggle("lg:p-0", shouldCollapse);
