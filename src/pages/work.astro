@@ -60,8 +60,16 @@ const ArticleItems = [
   },
 ];
 
+// アプリのギャラリー展示用画像
+const App1Items = [
+  {
+    src: "/images/gallery/wadai-de-wadai.webp",
+  },
+];
+
 // プレゼンのギャラリー展示用画像
-const SlideItems = "/pdfs/2026_12_01_presentation.pdf";
+const SlideItems1 = "/pdfs/2026_12_01_presentation.pdf";
+const SlideItems2 = "/pdfs/2025_10_etherium.pdf";
 ---
 
 <Layout title={title} description={description}>
@@ -85,7 +93,13 @@ const SlideItems = "/pdfs/2026_12_01_presentation.pdf";
           <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
             <h2>Article</h2>
             <div class="flex w-full flex-col items-center justify-center">
-              <IllustGallery images={ArticleItems} maxWidth="700px"/>
+              <IllustGallery images={ArticleItems} maxWidth="700px" />
+            </div>
+          </section>
+          <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
+            <h2>Application</h2>
+            <div class="flex w-full flex-col items-center justify-center">
+              <IllustGallery images={App1Items} maxWidth="700px" />
             </div>
           </section>
           <section class="mt-5 mb-2 flex h-full w-full flex-col gap-4">
@@ -93,7 +107,12 @@ const SlideItems = "/pdfs/2026_12_01_presentation.pdf";
             <!-- <ImageStack images={items} maxWidth="400px" /> -->
             <div class="flex w-full flex-col items-center justify-center">
               <SlideGallery
-                src={SlideItems}
+                src={SlideItems1}
+                maxHeight="400px"
+                maxWidth="700px"
+              />
+              <SlideGallery
+                src={SlideItems2}
                 maxHeight="400px"
                 maxWidth="700px"
               />
