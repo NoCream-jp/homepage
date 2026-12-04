@@ -48,3 +48,40 @@ Feel free to check [our documentation](https://docs.astro.build) or jump into ou
 ---
 
 - lg以上の画面幅では2カラムとする
+
+## Spotify API連携
+
+`/bio` の Spotify セクションは、サイト管理者のSpotifyアカウントをサーバー側のCloudflare Pages Functions経由で表示します。訪問者がSpotifyへログインする必要はありません。
+
+### 初回認可
+
+1. Spotify Developer DashboardでClient IDとClient Secretを取得し、Redirect URIに `http://127.0.0.1:8888/callback` を登録する。
+2. `.env.example` を `.env` にコピーし、Client IDとClient Secretを設定する。
+3. `npm run spotify:auth` を実行する。
+4. 表示されたURLをブラウザで開き、必要最小限の3つの権限を許可する。
+5. ターミナルに表示された `SPOTIFY_REFRESH_TOKEN` を `.dev.vars` に追記する。
+
+認可スクリプトは `state` を暗号学的乱数で生成して検証し、Refresh Tokenをファイルへ自動保存しません。Refresh TokenはGitへコミットしないでください。
+
+### ローカル実行
+
+`.dev.vars.example` を `.dev.vars` にコピーして値を設定したあと、Astroをビルドし、Cloudflare Pages Functionsのローカル実行環境で確認します。
+
+```sh
+npm run build
+npx wrangler pages dev dist
+```
+
+### APIエンドポイント
+
+| エンドポイント                 | 内容                    | キャッシュ |
+| ------------------------------ | ----------------------- | ---------: |
+| `/api/spotify/now-playing`     | 現在再生中の楽曲        |       30秒 |
+| `/api/spotify/recently-played` | 直近7日間の再生履歴     |        5分 |
+| `/api/spotify/top-tracks`      | `short_term` のトップ曲 |      1時間 |
+
+FunctionsはAccess Tokenをクライアントへ返さず、Spotify APIのレスポンスから画面表示に必要な項目だけを抽出します。Refresh Tokenの更新、401時の再取得、429時の `Retry-After`、Spotify API障害時の個別エラー表示にも対応しています。
+
+SpotifyがRefresh Tokenをローテーションした場合は実行中のCloudflare isolate内で一時的に利用します。永続化が必要な場合は、認可スクリプトを再実行してCloudflare Pages Secretを更新してください。
+
+本番ではCloudflare PagesのSecretsに `SPOTIFY_CLIENT_ID`、`SPOTIFY_CLIENT_SECRET`、`SPOTIFY_REFRESH_TOKEN` を設定してください。

@@ -1,49 +1,3 @@
----
-interface SpotifyArtist {
-  name: string;
-}
-
-interface SpotifyTrack {
-  name: string;
-  artists: SpotifyArtist[];
-}
-
-interface SpotifyWeeklySummaryData {
-  period: string;
-  minutes: number;
-  topArtists: SpotifyArtist[];
-  topTracks: SpotifyTrack[];
-}
-
-interface Props {
-  summary?: SpotifyWeeklySummaryData;
-}
-
-// This shape mirrors the useful fields from Spotify's top artists/tracks endpoints.
-// Replace this mock with an authenticated API response when the OAuth flow is ready.
-const {
-  summary = {
-    period: "2026/11/27 – 2026/12/03",
-    minutes: 522,
-    topArtists: [
-      { name: "Cö shu Nie" },
-      { name: "Vaundy" },
-      { name: "Aimer" },
-      { name: "ヨルシカ" },
-    ],
-    topTracks: [
-      { name: "asphyxia", artists: [{ name: "Cö shu Nie" }] },
-      { name: "怪獣の花唄", artists: [{ name: "Vaundy" }] },
-      { name: "残響散歌", artists: [{ name: "Aimer" }] },
-    ],
-  },
-} = Astro.props as Props;
-
-const hours = Math.floor(summary.minutes / 60);
-const minutes = summary.minutes % 60;
-const listeningTime = `${hours}h ${minutes.toString().padStart(2, "0")}m`;
----
-
 <section
   aria-labelledby="spotify-summary-title"
   class="bg-surface-subtle rounded-md border border-(--site-border) p-5"
@@ -81,74 +35,445 @@ const listeningTime = `${hours}h ${minutes.toString().padStart(2, "0")}m`;
           Spotify Web API
         </p>
         <h3 id="spotify-summary-title" class="mt-1 text-lg font-semibold">
-          Weekly summary
+          Weekly listening
         </h3>
       </div>
     </div>
 
     <span
       class="rounded-full border border-(--site-border) px-2.5 py-1 text-[0.65rem] font-medium tracking-[0.12em] text-(--site-text-muted) uppercase"
+      data-spotify-status
+      aria-live="polite"
     >
-      Mock data
+      Loading
     </span>
   </header>
 
-  <div class="mt-5 grid gap-4 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-    <div class="bg-surface rounded-md border border-(--site-border) p-4">
-      <p class="text-xs text-(--site-text-muted)">Listening time</p>
-      <p class="mt-2 text-3xl font-semibold tracking-tight">{listeningTime}</p>
-      <p class="mt-2 text-xs text-(--site-text-secondary)">{summary.period}</p>
-    </div>
-
-    <div class="bg-surface rounded-md border border-(--site-border) p-4">
+  <div class="mt-5 grid gap-4 sm:grid-cols-2">
+    <article
+      class="bg-surface rounded-md border border-(--site-border) p-4"
+      data-spotify-panel="now-playing"
+    >
       <div class="flex items-center justify-between gap-3">
-        <p class="text-xs text-(--site-text-muted)">Top artists</p>
-        <span class="text-xs text-(--site-text-muted) tabular-nums">
-          {summary.topArtists.length} artists
-        </span>
+        <p class="text-xs text-(--site-text-muted)">Now playing</p>
+        <span class="text-xs text-(--site-text-muted)" data-now-playing-state
+          >Checking</span
+        >
       </div>
-      <ol class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
-        {
-          summary.topArtists.map((artist, index) => (
-            <li class="flex min-w-0 items-center gap-2 text-sm">
-              <span class="w-4 shrink-0 text-xs text-(--site-text-muted) tabular-nums">
-                {(index + 1).toString().padStart(2, "0")}
-              </span>
-              <span class="truncate">{artist.name}</span>
-            </li>
-          ))
-        }
+      <div class="mt-3 min-h-20" data-now-playing-content>
+        <p class="text-sm text-(--site-text-secondary)">
+          Spotifyから取得しています…
+        </p>
+      </div>
+    </article>
+
+    <article
+      class="bg-surface rounded-md border border-(--site-border) p-4"
+      data-spotify-panel="recently-played"
+    >
+      <div class="flex items-center justify-between gap-3">
+        <p class="text-xs text-(--site-text-muted)">Recently played</p>
+        <span class="text-xs text-(--site-text-muted)">last 7 days</span>
+      </div>
+      <ol
+        class="mt-3 divide-y divide-(--site-border)"
+        data-recently-played-list
+      >
+        <li class="py-2 text-sm text-(--site-text-secondary)">
+          Spotifyから取得しています…
+        </li>
       </ol>
-    </div>
+    </article>
   </div>
 
-  <div class="bg-surface mt-4 rounded-md border border-(--site-border) p-4">
+  <article
+    class="bg-surface mt-4 rounded-md border border-(--site-border) p-4"
+    data-spotify-panel="top-tracks"
+  >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <p class="text-xs text-(--site-text-muted)">Top tracks</p>
-      <span class="text-xs text-(--site-text-muted)"
-        >time_range: short_term</span
-      >
+      <span class="text-xs text-(--site-text-muted)">
+        time_range: short_term
+      </span>
     </div>
-    <ol class="mt-2 divide-y divide-(--site-border)">
-      {
-        summary.topTracks.map((track, index) => (
-          <li class="flex items-center gap-3 py-2.5 first:pt-1 last:pb-1">
-            <span class="w-4 shrink-0 text-xs text-(--site-text-muted) tabular-nums">
-              {(index + 1).toString().padStart(2, "0")}
-            </span>
-            <div class="min-w-0">
-              <p class="truncate text-sm font-medium">{track.name}</p>
-              <p class="truncate text-xs text-(--site-text-secondary)">
-                {track.artists.map((artist) => artist.name).join(", ")}
-              </p>
-            </div>
-          </li>
-        ))
-      }
+    <ol class="mt-2 divide-y divide-(--site-border)" data-top-tracks-list>
+      <li class="py-2 text-sm text-(--site-text-secondary)">
+        Spotifyから取得しています…
+      </li>
     </ol>
-  </div>
+  </article>
 
   <p class="mt-4 text-xs leading-5 text-(--site-text-muted)">
-    ※ Spotify Web APIの <code class="text-[0.7rem]">/v1/me/top</code> を想定した表示確認用の仮データです。
+    Recently Playedは直近7日間、Top TracksはSpotifyの
+    <code class="text-[0.7rem]">short_term</code>（約4週間）を表示します。
   </p>
 </section>
+
+<script>
+  const SPOTIFY_ENDPOINTS = {
+    nowPlaying: "/api/spotify/now-playing",
+    recentlyPlayed: "/api/spotify/recently-played",
+    topTracks: "/api/spotify/top-tracks",
+  };
+
+  let cleanupSpotifySummary = () => {};
+
+  function isRecord(value) {
+    return typeof value === "object" && value !== null;
+  }
+
+  function createElement(tagName, className, content) {
+    const element = document.createElement(tagName);
+    if (className) element.className = className;
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function clearElement(element) {
+    while (element.firstChild) element.removeChild(element.firstChild);
+  }
+
+  function safeSpotifyUrl(value) {
+    if (typeof value !== "string") return null;
+
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && url.hostname === "open.spotify.com"
+        ? url.href
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function safeImageUrl(value) {
+    if (typeof value !== "string") return null;
+
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function normalizeTrack(value) {
+    if (!isRecord(value) || typeof value.name !== "string" || !value.name) {
+      return null;
+    }
+
+    const artists = Array.isArray(value.artists)
+      ? value.artists.filter((artist) => typeof artist === "string")
+      : [];
+
+    return {
+      name: value.name,
+      artists,
+      albumName: typeof value.albumName === "string" ? value.albumName : null,
+      imageUrl: safeImageUrl(value.imageUrl),
+      spotifyUrl: safeSpotifyUrl(value.spotifyUrl),
+      playedAt: typeof value.playedAt === "string" ? value.playedAt : null,
+      progressMs:
+        typeof value.progressMs === "number" && value.progressMs >= 0
+          ? value.progressMs
+          : null,
+      durationMs:
+        typeof value.durationMs === "number" && value.durationMs > 0
+          ? value.durationMs
+          : null,
+    };
+  }
+
+  function createArtwork(track, className = "size-10") {
+    const artwork = createElement(
+      "div",
+      `bg-accent-soft text-accent flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-md`
+    );
+    const imageUrl = safeImageUrl(track.imageUrl);
+
+    if (!imageUrl) {
+      artwork.append(createElement("span", "text-sm", "♫"));
+      return artwork;
+    }
+
+    const image = document.createElement("img");
+    image.src = imageUrl;
+    image.alt = `${track.name} album art`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.className = "size-full object-cover";
+    image.addEventListener("error", () => {
+      clearElement(artwork);
+      artwork.append(createElement("span", "text-sm", "♫"));
+    });
+    artwork.append(image);
+    return artwork;
+  }
+
+  function createTrackLink(track, className = "text-sm font-medium") {
+    const content = createElement("span", "truncate", track.name);
+    if (!track.spotifyUrl) {
+      content.className = `truncate ${className}`;
+      return content;
+    }
+
+    const link = document.createElement("a");
+    link.href = track.spotifyUrl;
+    link.target = "_blank";
+    link.rel = "noreferrer noopener";
+    link.className = `${className} hover-color truncate transition-colors`;
+    link.append(content);
+    return link;
+  }
+
+  function createTrackRow(track, index, showTime = false) {
+    const item = createElement("li", "flex items-center gap-3 py-2.5");
+    const rank = createElement(
+      "span",
+      "w-4 shrink-0 text-xs text-(--site-text-muted) tabular-nums",
+      String(index + 1).padStart(2, "0")
+    );
+    const details = createElement("div", "min-w-0 flex-1");
+    const title = createTrackLink(track);
+    const artist = createElement(
+      "p",
+      "truncate text-xs text-(--site-text-secondary)",
+      track.artists.join(", ") || "Unknown artist"
+    );
+    details.append(title, artist);
+
+    if (showTime && track.playedAt) {
+      const playedAt = new Date(track.playedAt);
+      const time = Number.isNaN(playedAt.getTime())
+        ? ""
+        : new Intl.DateTimeFormat("ja-JP", {
+            month: "numeric",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          }).format(playedAt);
+      item.append(rank, createArtwork(track, "size-9"), details);
+      if (time) {
+        item.append(
+          createElement(
+            "time",
+            "shrink-0 text-xs text-(--site-text-muted)",
+            time
+          )
+        );
+      }
+      return item;
+    }
+
+    item.append(rank, createArtwork(track), details);
+    return item;
+  }
+
+  function renderMessage(element, message) {
+    clearElement(element);
+    element.append(
+      createElement("p", "text-sm text-(--site-text-secondary)", message)
+    );
+  }
+
+  function renderNowPlaying(root, payload) {
+    const content = root.querySelector("[data-now-playing-content]");
+    const state = root.querySelector("[data-now-playing-state]");
+    if (!content || !state) return;
+
+    const track = normalizeTrack(payload?.track);
+    clearElement(content);
+
+    if (!track || !["playing", "paused"].includes(payload?.status)) {
+      state.textContent = "Not playing";
+      renderMessage(content, "現在再生中の楽曲はありません。");
+      return;
+    }
+
+    state.textContent = payload.status === "playing" ? "Playing" : "Paused";
+    const row = createElement("div", "flex items-center gap-3");
+    const details = createElement("div", "min-w-0 flex-1");
+    details.append(
+      createTrackLink(track, "text-sm font-medium"),
+      createElement(
+        "p",
+        "truncate text-xs text-(--site-text-secondary)",
+        track.artists.join(", ") || "Unknown artist"
+      )
+    );
+    row.append(createArtwork(track, "size-12"), details);
+    content.append(row);
+
+    if (track.durationMs && track.progressMs !== null) {
+      const progress = Math.min(
+        100,
+        Math.max(0, (track.progressMs / track.durationMs) * 100)
+      );
+      const progressTrack = createElement(
+        "div",
+        "bg-accent-soft mt-3 h-1 overflow-hidden rounded-full"
+      );
+      const progressValue = createElement(
+        "div",
+        "bg-accent h-full rounded-full"
+      );
+      progressValue.style.width = `${progress}%`;
+      progressTrack.append(progressValue);
+      content.append(progressTrack);
+    }
+  }
+
+  function renderTrackList(root, selector, payload, showTime) {
+    const list = root.querySelector(selector);
+    if (!list) return;
+
+    const tracks = Array.isArray(payload?.items)
+      ? payload.items.map(normalizeTrack).filter(Boolean)
+      : [];
+    clearElement(list);
+
+    if (!tracks.length) {
+      renderMessage(list, "表示できる楽曲がありません。");
+      return;
+    }
+
+    tracks.forEach((track, index) => {
+      list.append(createTrackRow(track, index, showTime));
+    });
+  }
+
+  async function fetchJson(endpoint) {
+    const response = await fetch(endpoint, {
+      headers: { Accept: "application/json" },
+      credentials: "omit",
+    });
+    const payload = await response.json().catch(() => null);
+    if (!response.ok) throw new Error("Spotify data unavailable");
+    return payload;
+  }
+
+  function renderPanelError(root, panelName, message) {
+    const panel = root.querySelector(`[data-spotify-panel="${panelName}"]`);
+    if (!panel) return;
+
+    if (panelName === "now-playing") {
+      const content = panel.querySelector("[data-now-playing-content]");
+      const state = panel.querySelector("[data-now-playing-state]");
+      if (content) renderMessage(content, message);
+      if (state) state.textContent = "Unavailable";
+      return;
+    }
+
+    const list = panel.querySelector(
+      panelName === "recently-played"
+        ? "[data-recently-played-list]"
+        : "[data-top-tracks-list]"
+    );
+    if (list) renderMessage(list, message);
+  }
+
+  function initializeSpotifySummary() {
+    cleanupSpotifySummary();
+    const root = document.querySelector("[data-spotify-summary]");
+    if (!root) return;
+
+    const status = root.querySelector("[data-spotify-status]");
+    let nowPlayingRequest;
+    let nowPlayingTimer;
+    const failedPanels = new Set();
+
+    const updateStatus = () => {
+      if (!status) return;
+      status.textContent =
+        failedPanels.size === 3
+          ? "Unavailable"
+          : failedPanels.size
+            ? "Partial"
+            : "Live";
+    };
+
+    const markPanelSuccess = (panelName) => {
+      failedPanels.delete(panelName);
+      updateStatus();
+    };
+
+    const markPanelFailure = (panelName) => {
+      failedPanels.add(panelName);
+      updateStatus();
+    };
+
+    const loadNowPlaying = async () => {
+      if (nowPlayingRequest) return nowPlayingRequest;
+      nowPlayingRequest = fetchJson(SPOTIFY_ENDPOINTS.nowPlaying)
+        .then((payload) => {
+          renderNowPlaying(root, payload);
+          markPanelSuccess("now-playing");
+        })
+        .catch(() => {
+          renderPanelError(
+            root,
+            "now-playing",
+            "現在の再生情報を取得できません。"
+          );
+          markPanelFailure("now-playing");
+        })
+        .finally(() => {
+          nowPlayingRequest = undefined;
+        });
+      return nowPlayingRequest;
+    };
+
+    const loadStaticPanels = async () => {
+      const results = await Promise.allSettled([
+        fetchJson(SPOTIFY_ENDPOINTS.recentlyPlayed).then((payload) =>
+          renderTrackList(root, "[data-recently-played-list]", payload, true)
+        ),
+        fetchJson(SPOTIFY_ENDPOINTS.topTracks).then((payload) =>
+          renderTrackList(root, "[data-top-tracks-list]", payload, false)
+        ),
+      ]);
+
+      results.forEach((result, index) => {
+        const panelName = index === 0 ? "recently-played" : "top-tracks";
+        if (result.status === "rejected") {
+          markPanelFailure(panelName);
+          renderPanelError(
+            root,
+            panelName,
+            "Spotifyのデータを取得できません。"
+          );
+        } else {
+          markPanelSuccess(panelName);
+        }
+      });
+    };
+
+    const startNowPlayingTimer = () => {
+      window.clearInterval(nowPlayingTimer);
+      if (document.visibilityState === "visible") {
+        nowPlayingTimer = window.setInterval(loadNowPlaying, 30_000);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        loadNowPlaying();
+      }
+      startNowPlayingTimer();
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    loadNowPlaying();
+    loadStaticPanels();
+    startNowPlayingTimer();
+
+    cleanupSpotifySummary = () => {
+      window.clearInterval(nowPlayingTimer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      cleanupSpotifySummary = () => {};
+    };
+  }
+
+  initializeSpotifySummary();
+  document.addEventListener("astro:page-load", initializeSpotifySummary);
+</script>
