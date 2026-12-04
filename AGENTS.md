@@ -5,3 +5,4 @@
 - For theme-aware styling, use the semantic CSS variables defined in `src/styles/global.css` through Tailwind arbitrary-value utilities, such as `bg-(--site-canvas)`, `text-(--site-text-primary)`, and `border-(--site-border)`. Keep light/dark behavior in the global theme variables rather than hard-coding separate component colors.
 - In `src/pages/cli.astro`, frame command output with a hyphen header and a hyphen footer ending in `//`.
 - In `src/pages/cli.astro`, render the user's entered command in light orange while keeping the prompt white.
+- Don't view containts in .env
