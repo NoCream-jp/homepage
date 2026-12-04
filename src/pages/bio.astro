@@ -45,6 +45,7 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
           <div
             class="grid w-full gap-8 lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] lg:items-stretch"
           >
+            <!-- 左 -->
             <div
               class="no-scrollbar mt-5 flex w-full flex-col gap-4 overflow-y-auto lg:min-h-0"
             >
@@ -97,6 +98,8 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
                 </div>
               </section>
             </div>
+
+            <!-- 右 -->
             <section class="no-scrollbar mt-5 overflow-y-auto lg:min-h-0">
               <h2 id="action-title" class="mb-4">What I've done</h2>
               <ActionTimeline items={actions} />
