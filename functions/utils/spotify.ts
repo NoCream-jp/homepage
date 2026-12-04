@@ -297,7 +297,10 @@ export async function withPublicCache(
 ): Promise<Response> {
   if (request.method !== "GET") return load();
 
-  const cache = globalThis.caches?.default;
+  const cacheStorage = globalThis.caches as
+    | (CacheStorage & { default?: Cache })
+    | undefined;
+  const cache = cacheStorage?.default;
   const cacheKey = new Request(new URL(request.url).toString(), {
     method: "GET",
   });

@@ -212,7 +212,7 @@
     const imageUrl = safeImageUrl(track.imageUrl);
 
     if (!imageUrl) {
-      artwork.append(createElement("span", "text-sm", "♫"));
+      artwork.appendChild(createElement("span", "text-sm", "♫"));
       return artwork;
     }
 
@@ -224,9 +224,9 @@
     image.className = "size-full object-cover";
     image.addEventListener("error", () => {
       clearElement(artwork);
-      artwork.append(createElement("span", "text-sm", "♫"));
+      artwork.appendChild(createElement("span", "text-sm", "♫"));
     });
-    artwork.append(image);
+    artwork.appendChild(image);
     return artwork;
   }
 
@@ -245,7 +245,7 @@
     link.target = "_blank";
     link.rel = "noreferrer noopener";
     link.className = `${className} hover-color truncate transition-colors`;
-    link.append(content);
+    link.appendChild(content);
     return link;
   }
 
@@ -267,7 +267,8 @@
       "truncate text-xs text-(--site-text-secondary)",
       track.artists.join(", ") || "Unknown artist"
     );
-    details.append(title, artist);
+    details.appendChild(title);
+    details.appendChild(artist);
 
     if (showTime && track.playedAt) {
       const playedAt = new Date(track.playedAt);
@@ -279,9 +280,11 @@
             hour: "2-digit",
             minute: "2-digit",
           }).format(playedAt);
-      item.append(rank, createArtwork(track, "size-9"), details);
+      item.appendChild(rank);
+      item.appendChild(createArtwork(track, "size-9"));
+      item.appendChild(details);
       if (time) {
-        item.append(
+        item.appendChild(
           createElement(
             "time",
             "shrink-0 text-xs text-(--site-text-muted)",
@@ -292,13 +295,15 @@
       return item;
     }
 
-    item.append(rank, createArtwork(track), details);
+    item.appendChild(rank);
+    item.appendChild(createArtwork(track));
+    item.appendChild(details);
     return item;
   }
 
   function renderMessage(element: Element, message: string) {
     clearElement(element);
-    element.append(
+    element.appendChild(
       createElement("p", "text-sm text-(--site-text-secondary)", message)
     );
   }
@@ -323,16 +328,17 @@
     state.textContent = playbackStatus === "playing" ? "Playing" : "Paused";
     const row = createElement("div", "flex items-center gap-3");
     const details = createElement("div", "min-w-0 flex-1");
-    details.append(
-      createTrackLink(track, "text-sm font-medium"),
+    details.appendChild(createTrackLink(track, "text-sm font-medium"));
+    details.appendChild(
       createElement(
         "p",
         "truncate text-xs text-(--site-text-secondary)",
         track.artists.join(", ") || "Unknown artist"
       )
     );
-    row.append(createArtwork(track, "size-12"), details);
-    content.append(row);
+    row.appendChild(createArtwork(track, "size-12"));
+    row.appendChild(details);
+    content.appendChild(row);
 
     if (track.durationMs && track.progressMs !== null) {
       const progress = Math.min(
@@ -348,8 +354,8 @@
         "bg-accent h-full rounded-full"
       );
       progressValue.style.width = `${progress}%`;
-      progressTrack.append(progressValue);
-      content.append(progressTrack);
+      progressTrack.appendChild(progressValue);
+      content.appendChild(progressTrack);
     }
   }
 
@@ -376,7 +382,7 @@
     }
 
     tracks.forEach((track, index) => {
-      list.append(createTrackRow(track, index, showTime));
+      list.appendChild(createTrackRow(track, index, showTime));
     });
   }
 
