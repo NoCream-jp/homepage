@@ -1,16 +1,16 @@
 <section
   aria-labelledby="spotify-summary-title"
-  class="bg-surface-subtle min-w-0 rounded-xl border border-(--site-border) p-4 sm:p-5"
+  class="min-w-0 rounded-xl border border-(--site-border) bg-black p-4 sm:p-5"
   data-spotify-summary
   data-source="spotify-web-api"
 >
   <header class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex min-w-0 items-center gap-3">
       <div
-        class="bg-accent-soft flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full p-2"
+        class="flex size-15 shrink-0 items-center justify-center overflow-hidden rounded-full bg-black p-2"
       >
         <img
-          src="/images/brand/logo.png"
+          src="/images/Spotify_Logo_Green_RGB.svg"
           alt=""
           class="size-full object-contain"
           width="32"
@@ -18,19 +18,20 @@
         />
       </div>
       <div class="min-w-0">
-        <p
-          class="text-xs font-medium tracking-[0.18em] text-(--site-text-muted)"
-        >
+        <p class="text-xs font-medium tracking-[0.18em] text-white">
           Spotify Web API
         </p>
-        <h3 id="spotify-summary-title" class="mt-1 text-lg font-semibold">
+        <h3
+          id="spotify-summary-title"
+          class="mt-1 text-lg font-semibold text-white"
+        >
           Weekly listening
         </h3>
       </div>
     </div>
 
     <span
-      class="rounded-full border border-(--site-border) px-2.5 py-1 text-[0.65rem] font-medium tracking-[0.12em] text-(--site-text-muted) uppercase"
+      class="rounded-full border border-(--site-border) px-2.5 py-1 text-[0.65rem] font-medium tracking-[0.12em] text-white uppercase"
       data-spotify-status
       aria-live="polite"
     >
@@ -97,7 +98,7 @@
 
   <p class="mt-4 text-xs leading-5 text-(--site-text-muted)">
     Recently Playedは直近7日間、Top TracksはSpotifyの
-    <code class="text-[0.7rem]">short_term</code>（約4週間）を表示します。
+    <code class="text-[0.7rem]">short_term</code>約1か月ぶんを表示しています。
   </p>
 </section>
 

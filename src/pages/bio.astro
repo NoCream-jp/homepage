@@ -51,8 +51,12 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
             >
               <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
                 <h2>Who I am</h2>
-                <div class="rounded-md border border-(--site-border) p-5">
-                  <div>
+                <div
+                  class="bg-surface-muted rounded-xl border border-(--site-border) p-3"
+                >
+                  <div
+                    class="rounded-xl border border-(--site-border) bg-white p-5"
+                  >
                     こんにちは。みなとといいます。大学4回生で、AIや機械学習、ブロックチェーン、ネットワークについて学んでいます。
                     ウェブサイトを作ったり、競技プログラミングに参加したりしています。現在は、英語でアニメを見るのに熱中しています。
                     寝ること、食べること、音楽を聴くこと、猫とお話することが好きです。美しいと思ったものはなんでも勉強します。どうぞよろしく。
@@ -62,7 +66,6 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
               <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
                 <h2>What I'm listening NOW</h2>
-
                 <SpotifyWeeklySummary />
               </section>
 
