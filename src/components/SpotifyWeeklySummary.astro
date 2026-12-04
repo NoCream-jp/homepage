@@ -118,22 +118,37 @@
 
   let cleanupSpotifySummary = () => {};
 
-  function isRecord(value) {
+  type SpotifyTrack = {
+    name: string;
+    artists: string[];
+    albumName: string | null;
+    imageUrl: string | null;
+    spotifyUrl: string | null;
+    playedAt: string | null;
+    progressMs: number | null;
+    durationMs: number | null;
+  };
+
+  function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === "object" && value !== null;
   }
 
-  function createElement(tagName, className, content) {
+  function createElement(
+    tagName: string,
+    className: string,
+    content?: string
+  ): HTMLElement {
     const element = document.createElement(tagName);
     if (className) element.className = className;
     if (content !== undefined) element.textContent = content;
     return element;
   }
 
-  function clearElement(element) {
+  function clearElement(element: Element) {
     while (element.firstChild) element.removeChild(element.firstChild);
   }
 
-  function safeSpotifyUrl(value) {
+  function safeSpotifyUrl(value: unknown): string | null {
     if (typeof value !== "string") return null;
 
     try {
@@ -146,7 +161,7 @@
     }
   }
 
-  function safeImageUrl(value) {
+  function safeImageUrl(value: unknown): string | null {
     if (typeof value !== "string") return null;
 
     try {
@@ -157,13 +172,15 @@
     }
   }
 
-  function normalizeTrack(value) {
+  function normalizeTrack(value: unknown): SpotifyTrack | null {
     if (!isRecord(value) || typeof value.name !== "string" || !value.name) {
       return null;
     }
 
     const artists = Array.isArray(value.artists)
-      ? value.artists.filter((artist) => typeof artist === "string")
+      ? value.artists.filter(
+          (artist): artist is string => typeof artist === "string"
+        )
       : [];
 
     return {
@@ -184,7 +201,10 @@
     };
   }
 
-  function createArtwork(track, className = "size-10") {
+  function createArtwork(
+    track: SpotifyTrack,
+    className = "size-10"
+  ): HTMLElement {
     const artwork = createElement(
       "div",
       `bg-accent-soft text-accent flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-md`
@@ -210,7 +230,10 @@
     return artwork;
   }
 
-  function createTrackLink(track, className = "text-sm font-medium") {
+  function createTrackLink(
+    track: SpotifyTrack,
+    className = "text-sm font-medium"
+  ): HTMLElement {
     const content = createElement("span", "truncate", track.name);
     if (!track.spotifyUrl) {
       content.className = `truncate ${className}`;
@@ -226,7 +249,11 @@
     return link;
   }
 
-  function createTrackRow(track, index, showTime = false) {
+  function createTrackRow(
+    track: SpotifyTrack,
+    index: number,
+    showTime = false
+  ): HTMLElement {
     const item = createElement("li", "flex items-center gap-3 py-2.5");
     const rank = createElement(
       "span",
@@ -269,28 +296,31 @@
     return item;
   }
 
-  function renderMessage(element, message) {
+  function renderMessage(element: Element, message: string) {
     clearElement(element);
     element.append(
       createElement("p", "text-sm text-(--site-text-secondary)", message)
     );
   }
 
-  function renderNowPlaying(root, payload) {
+  function renderNowPlaying(root: Element, payload: unknown) {
     const content = root.querySelector("[data-now-playing-content]");
     const state = root.querySelector("[data-now-playing-state]");
     if (!content || !state) return;
 
-    const track = normalizeTrack(payload?.track);
+    const payloadRecord = isRecord(payload) ? payload : {};
+    const track = normalizeTrack(payloadRecord.track);
+    const playbackStatus =
+      typeof payloadRecord.status === "string" ? payloadRecord.status : "";
     clearElement(content);
 
-    if (!track || !["playing", "paused"].includes(payload?.status)) {
+    if (!track || !["playing", "paused"].includes(playbackStatus)) {
       state.textContent = "Not playing";
       renderMessage(content, "現在再生中の楽曲はありません。");
       return;
     }
 
-    state.textContent = payload.status === "playing" ? "Playing" : "Paused";
+    state.textContent = playbackStatus === "playing" ? "Playing" : "Paused";
     const row = createElement("div", "flex items-center gap-3");
     const details = createElement("div", "min-w-0 flex-1");
     details.append(
@@ -323,12 +353,20 @@
     }
   }
 
-  function renderTrackList(root, selector, payload, showTime) {
+  function renderTrackList(
+    root: Element,
+    selector: string,
+    payload: unknown,
+    showTime: boolean
+  ) {
     const list = root.querySelector(selector);
     if (!list) return;
 
-    const tracks = Array.isArray(payload?.items)
-      ? payload.items.map(normalizeTrack).filter(Boolean)
+    const payloadRecord = isRecord(payload) ? payload : {};
+    const tracks = Array.isArray(payloadRecord.items)
+      ? payloadRecord.items
+          .map(normalizeTrack)
+          .filter((track): track is SpotifyTrack => track !== null)
       : [];
     clearElement(list);
 
@@ -342,7 +380,7 @@
     });
   }
 
-  async function fetchJson(endpoint) {
+  async function fetchJson(endpoint: string): Promise<unknown> {
     const response = await fetch(endpoint, {
       headers: { Accept: "application/json" },
       credentials: "omit",
@@ -352,7 +390,7 @@
     return payload;
   }
 
-  function renderPanelError(root, panelName, message) {
+  function renderPanelError(root: Element, panelName: string, message: string) {
     const panel = root.querySelector(`[data-spotify-panel="${panelName}"]`);
     if (!panel) return;
 
@@ -378,9 +416,9 @@
     if (!root) return;
 
     const status = root.querySelector("[data-spotify-status]");
-    let nowPlayingRequest;
-    let nowPlayingTimer;
-    const failedPanels = new Set();
+    let nowPlayingRequest: Promise<void> | undefined;
+    let nowPlayingTimer: number | undefined;
+    const failedPanels = new Set<string>();
 
     const updateStatus = () => {
       if (!status) return;
@@ -392,12 +430,12 @@
             : "Live";
     };
 
-    const markPanelSuccess = (panelName) => {
+    const markPanelSuccess = (panelName: string) => {
       failedPanels.delete(panelName);
       updateStatus();
     };
 
-    const markPanelFailure = (panelName) => {
+    const markPanelFailure = (panelName: string) => {
       failedPanels.add(panelName);
       updateStatus();
     };
@@ -449,7 +487,10 @@
     };
 
     const startNowPlayingTimer = () => {
-      window.clearInterval(nowPlayingTimer);
+      if (nowPlayingTimer !== undefined) {
+        window.clearInterval(nowPlayingTimer);
+        nowPlayingTimer = undefined;
+      }
       if (document.visibilityState === "visible") {
         nowPlayingTimer = window.setInterval(loadNowPlaying, 30_000);
       }
@@ -468,7 +509,10 @@
     startNowPlayingTimer();
 
     cleanupSpotifySummary = () => {
-      window.clearInterval(nowPlayingTimer);
+      if (nowPlayingTimer !== undefined) {
+        window.clearInterval(nowPlayingTimer);
+        nowPlayingTimer = undefined;
+      }
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       cleanupSpotifySummary = () => {};
     };
