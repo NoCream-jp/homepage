@@ -4,6 +4,7 @@ import LeftNav from "../components/LeftNav.astro";
 import ImageStack from "../components/ImageStack.astro";
 import LearningCard from "../components/LearningCard.astro";
 import ActionTimeline from "../components/ActionTimeline.astro";
+import SpotifyWeeklySummary from "../components/SpotifyWeeklySummary.astro";
 import { getCollection } from "astro:content";
 
 const title = "Minato Hayashi";
@@ -44,52 +45,64 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
           <div
             class="grid w-full gap-8 lg:h-full lg:min-h-0 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)] lg:items-stretch"
           >
-            <section
-              class="no-scrollbar mt-5 flex w-full flex-col gap-4 overflow-y-auto lg:min-h-0"
+            <!-- 左 -->
+            <div
+              class="no-scrollbar mt-5 flex min-h-0 w-full flex-col gap-4 overflow-y-auto lg:min-h-0"
             >
-              <h2>Who I am</h2>
-
-              <div class="rounded-md border border-(--site-border) p-5">
-                <div>
-                  こんにちは。みなとといいます。大学4回生で、AIや機械学習、ブロックチェーン、ネットワークについて学んでいます。
-                  ウェブサイトを作ったり、競技プログラミングに参加したりしています。現在は、英語でアニメを見るのに熱中しています。
-                  寝ること、食べること、音楽を聴くこと、猫とお話することが好きです。美しいと思ったものはなんでも勉強します。どうぞよろしく。
-                </div>
-              </div>
-
-              <h2>What I saw</h2>
-
-              <div class="w-full rounded-md border border-(--site-border) p-5">
+              <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
+                <h2>Who I am</h2>
                 <div
-                  class="flex w-full flex-col items-center justify-around gap-5"
+                  class="bg-surface-muted rounded-xl border border-(--site-border) p-3"
                 >
-                  <div class="flex w-full items-center justify-center">
-                    <ImageStack images={sampleImages} maxWidth="150px" />
-                  </div>
-                  <div class="w-full">
-                    各種SNSには、猫の画像や外出時に撮影した写真、その他趣味関連のお気に入りの画像を投稿しています。
-                    外食時には、後から見返せるように食べた料理を記録しています。
+                  <div
+                    class="rounded-xl border border-(--site-border) bg-white p-5"
+                  >
+                    こんにちは。みなとといいます。大学4回生で、AIや機械学習、ブロックチェーン、ネットワークについて学んでいます。
+                    ウェブサイトを作ったり、競技プログラミングに参加したりしています。現在は、英語でアニメを見るのに熱中しています。
+                    寝ること、食べること、音楽を聴くこと、猫とお話することが好きです。美しいと思ったものはなんでも勉強します。どうぞよろしく。
                   </div>
                 </div>
-              </div>
+              </section>
 
-              <h2>What I'm learning</h2>
+              <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
+                <h2>What I'm listening NOW</h2>
+                <SpotifyWeeklySummary />
+              </section>
 
-              <div class="rounded-md border border-(--site-border) p-5">
+              <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
+                <h2>What I saw</h2>
+
                 <div
-                  class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3"
+                  class="w-full rounded-md border border-(--site-border) p-5"
                 >
-                  {learning.map((entry) => <LearningCard item={entry} />)}
+                  <div
+                    class="flex w-full flex-col items-center justify-around gap-5"
+                  >
+                    <div class="flex w-full items-center justify-center">
+                      <ImageStack images={sampleImages} maxWidth="150px" />
+                    </div>
+                    <div class="w-full">
+                      各種SNSには、猫の画像や外出時に撮影した写真、その他趣味関連のお気に入りの画像を投稿しています。
+                      外食時には、後から見返せるように食べた料理を記録しています。
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </section>
 
-              <!-- <h2>What I'm listening</h2>
+              <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
+                <h2>What I'm learning</h2>
 
-              <div class="rounded-md border border-(--site-border) p-5 bg-red-50">
+                <div class="rounded-md border border-(--site-border) p-5">
+                  <div
+                    class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3"
+                  >
+                    {learning.map((entry) => <LearningCard item={entry} />)}
+                  </div>
+                </div>
+              </section>
+            </div>
 
-              </div> -->
-            </section>
-
+            <!-- 右 -->
             <section class="no-scrollbar mt-5 overflow-y-auto lg:min-h-0">
               <h2 id="action-title" class="mb-4">What I've done</h2>
               <ActionTimeline items={actions} />

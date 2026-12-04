@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "spotify:auth": "node --env-file=.env scripts/spotify-auth.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.1",
