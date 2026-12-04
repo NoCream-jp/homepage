@@ -1,11 +1,15 @@
 var __defProp = Object.defineProperty;
-var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+var __name = (target, value) =>
+  __defProp(target, "name", { value, configurable: true });
 
 // .wrangler/tmp/pages-Fwwv5s/functionsWorker-0.8877041254304227.mjs
 import { Writable } from "node:stream";
 import { EventEmitter } from "node:events";
 var __defProp2 = Object.defineProperty;
-var __name2 = /* @__PURE__ */ __name((target, value) => __defProp2(target, "name", { value, configurable: true }), "__name");
+var __name2 = /* @__PURE__ */ __name(
+  (target, value) => __defProp2(target, "name", { value, configurable: true }),
+  "__name"
+);
 // @__NO_SIDE_EFFECTS__
 function createNotImplementedError(name) {
   return new Error(`[unenv] ${name} is not implemented yet!`);
@@ -33,7 +37,9 @@ function notImplementedClass(name) {
 __name(notImplementedClass, "notImplementedClass");
 __name2(notImplementedClass, "notImplementedClass");
 var _timeOrigin = globalThis.performance?.timeOrigin ?? Date.now();
-var _performanceNow = globalThis.performance?.now ? globalThis.performance.now.bind(globalThis.performance) : () => Date.now() - _timeOrigin;
+var _performanceNow = globalThis.performance?.now
+  ? globalThis.performance.now.bind(globalThis.performance)
+  : () => Date.now() - _timeOrigin;
 var nodeTiming = {
   name: "node",
   entryType: "node",
@@ -49,12 +55,12 @@ var nodeTiming = {
   uvMetricsInfo: {
     loopCount: 0,
     events: 0,
-    eventsWaiting: 0
+    eventsWaiting: 0,
   },
   detail: void 0,
   toJSON() {
     return this;
-  }
+  },
 };
 var PerformanceEntry = class {
   static {
@@ -82,7 +88,7 @@ var PerformanceEntry = class {
       entryType: this.entryType,
       startTime: this.startTime,
       duration: this.duration,
-      detail: this.detail
+      detail: this.detail,
     };
   }
 };
@@ -192,10 +198,14 @@ var Performance = class {
     return Date.now() - this.timeOrigin;
   }
   clearMarks(markName) {
-    this._entries = markName ? this._entries.filter((e) => e.name !== markName) : this._entries.filter((e) => e.entryType !== "mark");
+    this._entries = markName
+      ? this._entries.filter((e) => e.name !== markName)
+      : this._entries.filter((e) => e.entryType !== "mark");
   }
   clearMeasures(measureName) {
-    this._entries = measureName ? this._entries.filter((e) => e.name !== measureName) : this._entries.filter((e) => e.entryType !== "measure");
+    this._entries = measureName
+      ? this._entries.filter((e) => e.name !== measureName)
+      : this._entries.filter((e) => e.entryType !== "measure");
   }
   clearResourceTimings() {
     this._entries = this._entries.filter(
@@ -222,7 +232,8 @@ var Performance = class {
     let start;
     let end;
     if (typeof startOrMeasureOptions === "string") {
-      start = this.getEntriesByName(startOrMeasureOptions, "mark")[0]?.startTime;
+      start = this.getEntriesByName(startOrMeasureOptions, "mark")[0]
+        ?.startTime;
       end = this.getEntriesByName(endMark, "mark")[0]?.startTime;
     } else {
       start = Number.parseFloat(startOrMeasureOptions?.start) || this.now();
@@ -232,8 +243,8 @@ var Performance = class {
       startTime: start,
       detail: {
         start,
-        end
-      }
+        end,
+      },
     });
     this._entries.push(entry);
     return entry;
@@ -242,13 +253,19 @@ var Performance = class {
     this._resourceTimingBufferSize = maxSize;
   }
   addEventListener(type, listener, options) {
-    throw /* @__PURE__ */ createNotImplementedError("Performance.addEventListener");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "Performance.addEventListener"
+    );
   }
   removeEventListener(type, listener, options) {
-    throw /* @__PURE__ */ createNotImplementedError("Performance.removeEventListener");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "Performance.removeEventListener"
+    );
   }
   dispatchEvent(event) {
-    throw /* @__PURE__ */ createNotImplementedError("Performance.dispatchEvent");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "Performance.dispatchEvent"
+    );
   }
   toJSON() {
     return this;
@@ -271,10 +288,14 @@ var PerformanceObserver = class {
     return [];
   }
   disconnect() {
-    throw /* @__PURE__ */ createNotImplementedError("PerformanceObserver.disconnect");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "PerformanceObserver.disconnect"
+    );
   }
   observe(options) {
-    throw /* @__PURE__ */ createNotImplementedError("PerformanceObserver.observe");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "PerformanceObserver.observe"
+    );
   }
   bind(fn) {
     return fn;
@@ -292,7 +313,10 @@ var PerformanceObserver = class {
     return this;
   }
 };
-var performance = globalThis.performance && "addEventListener" in globalThis.performance ? globalThis.performance : new Performance();
+var performance =
+  globalThis.performance && "addEventListener" in globalThis.performance
+    ? globalThis.performance
+    : new Performance();
 if (!("__unenv__" in performance)) {
   const proto = Performance.prototype;
   for (const key of Object.getOwnPropertyNames(proto)) {
@@ -312,8 +336,7 @@ globalThis.PerformanceMeasure = PerformanceMeasure;
 globalThis.PerformanceObserver = PerformanceObserver;
 globalThis.PerformanceObserverEntryList = PerformanceObserverEntryList;
 globalThis.PerformanceResourceTiming = PerformanceResourceTiming;
-var noop_default = Object.assign(() => {
-}, { __unenv__: true });
+var noop_default = Object.assign(() => {}, { __unenv__: true });
 var _console = globalThis.console;
 var _ignoreErrors = true;
 var _stderr = new Writable();
@@ -325,7 +348,8 @@ var debug = _console?.debug ?? log;
 var table = _console?.table ?? log;
 var error = _console?.error ?? log;
 var warn = _console?.warn ?? error;
-var createTask = _console?.createTask ?? /* @__PURE__ */ notImplemented("console.createTask");
+var createTask =
+  _console?.createTask ?? /* @__PURE__ */ notImplemented("console.createTask");
 var clear = _console?.clear ?? noop_default;
 var count = _console?.count ?? noop_default;
 var countReset = _console?.countReset ?? noop_default;
@@ -340,7 +364,8 @@ var time = _console?.time ?? noop_default;
 var timeEnd = _console?.timeEnd ?? noop_default;
 var timeLog = _console?.timeLog ?? noop_default;
 var timeStamp = _console?.timeStamp ?? noop_default;
-var Console = _console?.Console ?? /* @__PURE__ */ notImplementedClass("console.Console");
+var Console =
+  _console?.Console ?? /* @__PURE__ */ notImplementedClass("console.Console");
 var _times = /* @__PURE__ */ new Map();
 var _stdoutErrorHandler = noop_default;
 var _stderrErrorHandler = noop_default;
@@ -371,7 +396,7 @@ var {
   timeLog: timeLog2,
   timeStamp: timeStamp2,
   trace: trace2,
-  warn: warn2
+  warn: warn2,
 } = workerdConsole;
 Object.assign(workerdConsole, {
   Console,
@@ -380,30 +405,36 @@ Object.assign(workerdConsole, {
   _stderrErrorHandler,
   _stdout,
   _stdoutErrorHandler,
-  _times
+  _times,
 });
 var console_default = workerdConsole;
 globalThis.console = console_default;
 var hrtime = /* @__PURE__ */ Object.assign(
-  /* @__PURE__ */ __name2(/* @__PURE__ */ __name(function hrtime2(startTime) {
-    const now = Date.now();
-    const seconds = Math.trunc(now / 1e3);
-    const nanos = now % 1e3 * 1e6;
-    if (startTime) {
-      let diffSeconds = seconds - startTime[0];
-      let diffNanos = nanos - startTime[0];
-      if (diffNanos < 0) {
-        diffSeconds = diffSeconds - 1;
-        diffNanos = 1e9 + diffNanos;
+  /* @__PURE__ */ __name2(
+    /* @__PURE__ */ __name(function hrtime2(startTime) {
+      const now = Date.now();
+      const seconds = Math.trunc(now / 1e3);
+      const nanos = (now % 1e3) * 1e6;
+      if (startTime) {
+        let diffSeconds = seconds - startTime[0];
+        let diffNanos = nanos - startTime[0];
+        if (diffNanos < 0) {
+          diffSeconds = diffSeconds - 1;
+          diffNanos = 1e9 + diffNanos;
+        }
+        return [diffSeconds, diffNanos];
       }
-      return [diffSeconds, diffNanos];
-    }
-    return [seconds, nanos];
-  }, "hrtime2"), "hrtime"),
+      return [seconds, nanos];
+    }, "hrtime2"),
+    "hrtime"
+  ),
   {
-    bigint: /* @__PURE__ */ __name2(/* @__PURE__ */ __name(function bigint() {
-      return BigInt(Date.now() * 1e6);
-    }, "bigint"), "bigint")
+    bigint: /* @__PURE__ */ __name2(
+      /* @__PURE__ */ __name(function bigint() {
+        return BigInt(Date.now() * 1e6);
+      }, "bigint"),
+      "bigint"
+    ),
   }
 );
 var ReadStream = class {
@@ -469,8 +500,7 @@ var WriteStream = class {
     }
     try {
       console.log(str);
-    } catch {
-    }
+    } catch {}
     cb && typeof cb === "function" && cb();
     return false;
   }
@@ -493,7 +523,7 @@ var Process = class _Process extends EventEmitter {
     this.nextTick = impl.nextTick;
     for (const prop of [
       ...Object.getOwnPropertyNames(_Process.prototype),
-      ...Object.getOwnPropertyNames(EventEmitter.prototype)
+      ...Object.getOwnPropertyNames(EventEmitter.prototype),
     ]) {
       const value = this[prop];
       if (typeof value === "function") {
@@ -518,13 +548,13 @@ var Process = class _Process extends EventEmitter {
   #stdout;
   #stderr;
   get stdin() {
-    return this.#stdin ??= new ReadStream(0);
+    return (this.#stdin ??= new ReadStream(0));
   }
   get stdout() {
-    return this.#stdout ??= new WriteStream(1);
+    return (this.#stdout ??= new WriteStream(1));
   }
   get stderr() {
-    return this.#stderr ??= new WriteStream(2);
+    return (this.#stderr ??= new WriteStream(2));
   }
   // --- cwd ---
   #cwd = "/";
@@ -593,10 +623,8 @@ var Process = class _Process extends EventEmitter {
     return {};
   }
   // --- noop methods ---
-  ref() {
-  }
-  unref() {
-  }
+  ref() {}
+  unref() {}
   // --- unimplemented methods ---
   umask() {
     throw /* @__PURE__ */ createNotImplementedError("process.umask");
@@ -605,7 +633,9 @@ var Process = class _Process extends EventEmitter {
     return void 0;
   }
   getActiveResourcesInfo() {
-    throw /* @__PURE__ */ createNotImplementedError("process.getActiveResourcesInfo");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "process.getActiveResourcesInfo"
+    );
   }
   exit() {
     throw /* @__PURE__ */ createNotImplementedError("process.exit");
@@ -623,7 +653,9 @@ var Process = class _Process extends EventEmitter {
     throw /* @__PURE__ */ createNotImplementedError("process.dlopen");
   }
   setSourceMapsEnabled() {
-    throw /* @__PURE__ */ createNotImplementedError("process.setSourceMapsEnabled");
+    throw /* @__PURE__ */ createNotImplementedError(
+      "process.setSourceMapsEnabled"
+    );
   }
   loadEnvFile() {
     throw /* @__PURE__ */ createNotImplementedError("process.loadEnvFile");
@@ -658,7 +690,7 @@ var Process = class _Process extends EventEmitter {
   }
   // --- attached interfaces ---
   permission = {
-    has: /* @__PURE__ */ notImplemented("process.permission.has")
+    has: /* @__PURE__ */ notImplemented("process.permission.has"),
   };
   report = {
     directory: "",
@@ -669,7 +701,7 @@ var Process = class _Process extends EventEmitter {
     reportOnSignal: false,
     reportOnUncaughtException: false,
     getReport: /* @__PURE__ */ notImplemented("process.report.getReport"),
-    writeReport: /* @__PURE__ */ notImplemented("process.report.writeReport")
+    writeReport: /* @__PURE__ */ notImplemented("process.report.writeReport"),
   };
   finalization = {
     register: /* @__PURE__ */ notImplemented("process.finalization.register"),
@@ -678,7 +710,7 @@ var Process = class _Process extends EventEmitter {
     ),
     registerBeforeExit: /* @__PURE__ */ notImplemented(
       "process.finalization.registerBeforeExit"
-    )
+    ),
   };
   memoryUsage = Object.assign(
     () => ({
@@ -686,7 +718,7 @@ var Process = class _Process extends EventEmitter {
       rss: 0,
       external: 0,
       heapTotal: 0,
-      heapUsed: 0
+      heapUsed: 0,
     }),
     { rss: /* @__PURE__ */ __name2(() => 0, "rss") }
   );
@@ -737,7 +769,7 @@ var unenvProcess = new Process({
   env: globalProcess.env,
   hrtime,
   // `nextTick` is available from workerd process v1
-  nextTick: workerdProcess.nextTick
+  nextTick: workerdProcess.nextTick,
 });
 var { exit, features, platform } = workerdProcess;
 var {
@@ -845,7 +877,7 @@ var {
   unref,
   uptime,
   version,
-  versions
+  versions,
 } = unenvProcess;
 var _process = {
   abort,
@@ -955,7 +987,7 @@ var _process = {
   _pendingMessage,
   _channel,
   _send,
-  _linkedBinding
+  _linkedBinding,
 };
 var process_default = _process;
 globalThis.process = process_default;
@@ -1024,12 +1056,12 @@ async function refreshAccessToken(env2) {
       method: "POST",
       headers: {
         Authorization: `Basic ${credentials}`,
-        "Content-Type": "application/x-www-form-urlencoded"
+        "Content-Type": "application/x-www-form-urlencoded",
       },
       body: new URLSearchParams({
         grant_type: "refresh_token",
-        refresh_token: refreshToken
-      })
+        refresh_token: refreshToken,
+      }),
     });
   } catch {
     throw new SpotifyServiceError("upstream", 503);
@@ -1043,7 +1075,12 @@ async function refreshAccessToken(env2) {
   }
   const accessToken = payload.access_token;
   const expiresIn = payload.expires_in;
-  if (typeof accessToken !== "string" || typeof expiresIn !== "number" || !Number.isFinite(expiresIn) || expiresIn <= 0) {
+  if (
+    typeof accessToken !== "string" ||
+    typeof expiresIn !== "number" ||
+    !Number.isFinite(expiresIn) ||
+    expiresIn <= 0
+  ) {
     throw new SpotifyServiceError("upstream", 503);
   }
   const rotatedRefreshToken = payload.refresh_token;
@@ -1052,14 +1089,17 @@ async function refreshAccessToken(env2) {
   }
   tokenCache = {
     accessToken,
-    expiresAt: Date.now() + expiresIn * 1e3
+    expiresAt: Date.now() + expiresIn * 1e3,
   };
   return accessToken;
 }
 __name(refreshAccessToken, "refreshAccessToken");
 __name2(refreshAccessToken, "refreshAccessToken");
 async function getSpotifyAccessToken(env2) {
-  if (tokenCache && tokenCache.expiresAt - TOKEN_EXPIRY_MARGIN_MS > Date.now()) {
+  if (
+    tokenCache &&
+    tokenCache.expiresAt - TOKEN_EXPIRY_MARGIN_MS > Date.now()
+  ) {
     return tokenCache.accessToken;
   }
   if (!tokenRefreshPromise) {
@@ -1081,12 +1121,13 @@ async function spotifyFetchJson(env2, path) {
     throw new SpotifyServiceError("upstream", 500);
   }
   const request = /* @__PURE__ */ __name2(
-    async (accessToken) => fetch(`${SPOTIFY_API_URL}${path}`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        Accept: "application/json"
-      }
-    }),
+    async (accessToken) =>
+      fetch(`${SPOTIFY_API_URL}${path}`, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          Accept: "application/json",
+        },
+      }),
     "request"
   );
   let response;
@@ -1122,23 +1163,46 @@ async function spotifyFetchJson(env2, path) {
 __name(spotifyFetchJson, "spotifyFetchJson");
 __name2(spotifyFetchJson, "spotifyFetchJson");
 function mapSpotifyTrack(value) {
-  if (!isRecord(value) || typeof value.name !== "string" || !value.name || typeof value.type === "string" && value.type !== "track") {
+  if (
+    !isRecord(value) ||
+    typeof value.name !== "string" ||
+    !value.name ||
+    (typeof value.type === "string" && value.type !== "track")
+  ) {
     return null;
   }
-  const artists = Array.isArray(value.artists) ? value.artists.filter(isRecord).map((artist) => artist.name).filter((name) => typeof name === "string" && !!name) : [];
+  const artists = Array.isArray(value.artists)
+    ? value.artists
+        .filter(isRecord)
+        .map((artist) => artist.name)
+        .filter((name) => typeof name === "string" && !!name)
+    : [];
   const album = isRecord(value.album) ? value.album : void 0;
   const images = album && Array.isArray(album.images) ? album.images : [];
-  const imageUrl = images.map(
-    (image) => isRecord(image) && typeof image.url === "string" && image.url ? image.url : null
-  ).find((url) => url !== null) ?? null;
-  const externalUrls = isRecord(value.external_urls) ? value.external_urls : void 0;
+  const imageUrl =
+    images
+      .map((image) =>
+        isRecord(image) && typeof image.url === "string" && image.url
+          ? image.url
+          : null
+      )
+      .find((url) => url !== null) ?? null;
+  const externalUrls = isRecord(value.external_urls)
+    ? value.external_urls
+    : void 0;
   return {
     name: value.name,
     artists,
     albumName: album && typeof album.name === "string" ? album.name : null,
     imageUrl,
-    spotifyUrl: externalUrls && typeof externalUrls.spotify === "string" ? externalUrls.spotify : null,
-    durationMs: typeof value.duration_ms === "number" && value.duration_ms > 0 ? value.duration_ms : null
+    spotifyUrl:
+      externalUrls && typeof externalUrls.spotify === "string"
+        ? externalUrls.spotify
+        : null,
+    durationMs:
+      typeof value.duration_ms === "number" && value.duration_ms > 0
+        ? value.duration_ms
+        : null,
   };
 }
 __name(mapSpotifyTrack, "mapSpotifyTrack");
@@ -1149,7 +1213,7 @@ function jsonResponse(payload, init = {}) {
   headers.set("X-Content-Type-Options", "nosniff");
   return new Response(JSON.stringify(payload), {
     ...init,
-    headers
+    headers,
   });
 }
 __name(jsonResponse, "jsonResponse");
@@ -1162,7 +1226,7 @@ function spotifyErrorResponse(error3) {
     }
     return jsonResponse(
       {
-        error: error3.code === "rate_limited" ? "rate_limited" : "unavailable"
+        error: error3.code === "rate_limited" ? "rate_limited" : "unavailable",
       },
       { status: error3.status, headers }
     );
@@ -1179,14 +1243,13 @@ async function withPublicCache(request, maxAgeSeconds, load) {
   const cacheStorage = globalThis.caches;
   const cache = cacheStorage?.default;
   const cacheKey = new Request(new URL(request.url).toString(), {
-    method: "GET"
+    method: "GET",
   });
   if (cache) {
     try {
       const cached = await cache.match(cacheKey);
       if (cached) return cached;
-    } catch {
-    }
+    } catch {}
   }
   const response = await load();
   if (!cache || !response.ok) return response;
@@ -1198,95 +1261,104 @@ async function withPublicCache(request, maxAgeSeconds, load) {
   const cacheable = new Response(response.clone().body, {
     status: response.status,
     statusText: response.statusText,
-    headers
+    headers,
   });
   try {
     await cache.put(cacheKey, cacheable.clone());
-  } catch {
-  }
+  } catch {}
   return cacheable;
 }
 __name(withPublicCache, "withPublicCache");
 __name2(withPublicCache, "withPublicCache");
 var onRequestGet = /* @__PURE__ */ __name2(
-  async ({ request, env: env2 }) => withPublicCache(request, 30, async () => {
-    try {
-      const { response, data } = await spotifyFetchJson(
-        env2,
-        "/v1/me/player/currently-playing"
-      );
-      if (response.status === 204 || !data) {
-        return jsonResponse({ status: "not-playing", track: null });
-      }
-      const track = mapSpotifyTrack(data.item);
-      if (!track) {
-        return jsonResponse({ status: "not-playing", track: null });
-      }
-      const progressMs = typeof data.progress_ms === "number" && data.progress_ms >= 0 ? data.progress_ms : null;
-      return jsonResponse({
-        status: data.is_playing ? "playing" : "paused",
-        track: {
-          ...track,
-          progressMs
+  async ({ request, env: env2 }) =>
+    withPublicCache(request, 30, async () => {
+      try {
+        const { response, data } = await spotifyFetchJson(
+          env2,
+          "/v1/me/player/currently-playing"
+        );
+        if (response.status === 204 || !data) {
+          return jsonResponse({ status: "not-playing", track: null });
         }
-      });
-    } catch (error3) {
-      return spotifyErrorResponse(error3);
-    }
-  }),
+        const track = mapSpotifyTrack(data.item);
+        if (!track) {
+          return jsonResponse({ status: "not-playing", track: null });
+        }
+        const progressMs =
+          typeof data.progress_ms === "number" && data.progress_ms >= 0
+            ? data.progress_ms
+            : null;
+        return jsonResponse({
+          status: data.is_playing ? "playing" : "paused",
+          track: {
+            ...track,
+            progressMs,
+          },
+        });
+      } catch (error3) {
+        return spotifyErrorResponse(error3);
+      }
+    }),
   "onRequestGet"
 );
 var WEEK_IN_MS = 7 * 24 * 60 * 60 * 1e3;
 var onRequestGet2 = /* @__PURE__ */ __name2(
-  async ({ request, env: env2 }) => withPublicCache(request, 300, async () => {
-    try {
-      const after = Date.now() - WEEK_IN_MS;
-      const query = new URLSearchParams({
-        limit: "20",
-        after: String(after)
-      });
-      const { data } = await spotifyFetchJson(
-        env2,
-        `/v1/me/player/recently-played?${query}`
-      );
-      const items = (data?.items ?? []).map((item) => {
-        const track = mapSpotifyTrack(item.track);
-        if (!track || typeof item.played_at !== "string") return null;
-        return { ...track, playedAt: item.played_at };
-      }).filter((item) => item !== null);
-      return jsonResponse({
-        periodStart: new Date(after).toISOString(),
-        items
-      });
-    } catch (error3) {
-      return spotifyErrorResponse(error3);
-    }
-  }),
+  async ({ request, env: env2 }) =>
+    withPublicCache(request, 300, async () => {
+      try {
+        const after = Date.now() - WEEK_IN_MS;
+        const query = new URLSearchParams({
+          limit: "20",
+          after: String(after),
+        });
+        const { data } = await spotifyFetchJson(
+          env2,
+          `/v1/me/player/recently-played?${query}`
+        );
+        const items = (data?.items ?? [])
+          .map((item) => {
+            const track = mapSpotifyTrack(item.track);
+            if (!track || typeof item.played_at !== "string") return null;
+            return { ...track, playedAt: item.played_at };
+          })
+          .filter((item) => item !== null);
+        return jsonResponse({
+          periodStart: new Date(after).toISOString(),
+          items,
+        });
+      } catch (error3) {
+        return spotifyErrorResponse(error3);
+      }
+    }),
   "onRequestGet"
 );
 var onRequestGet3 = /* @__PURE__ */ __name2(
-  async ({ request, env: env2 }) => withPublicCache(request, 3600, async () => {
-    try {
-      const query = new URLSearchParams({
-        limit: "5",
-        time_range: "short_term"
-      });
-      const { data } = await spotifyFetchJson(
-        env2,
-        `/v1/me/top/tracks?${query}`
-      );
-      const items = (data?.items ?? []).map((item, index) => {
-        const track = mapSpotifyTrack(item);
-        return track ? { rank: index + 1, ...track } : null;
-      }).filter((item) => item !== null);
-      return jsonResponse({
-        timeRange: "short_term",
-        items
-      });
-    } catch (error3) {
-      return spotifyErrorResponse(error3);
-    }
-  }),
+  async ({ request, env: env2 }) =>
+    withPublicCache(request, 3600, async () => {
+      try {
+        const query = new URLSearchParams({
+          limit: "5",
+          time_range: "short_term",
+        });
+        const { data } = await spotifyFetchJson(
+          env2,
+          `/v1/me/top/tracks?${query}`
+        );
+        const items = (data?.items ?? [])
+          .map((item, index) => {
+            const track = mapSpotifyTrack(item);
+            return track ? { rank: index + 1, ...track } : null;
+          })
+          .filter((item) => item !== null);
+        return jsonResponse({
+          timeRange: "short_term",
+          items,
+        });
+      } catch (error3) {
+        return spotifyErrorResponse(error3);
+      }
+    }),
   "onRequestGet"
 );
 var onRequestGet4 = /* @__PURE__ */ __name2(async ({ params, env: env2 }) => {
@@ -1296,10 +1368,12 @@ var onRequestGet4 = /* @__PURE__ */ __name2(async ({ params, env: env2 }) => {
   }
   const row = await env2.DB.prepare(
     "SELECT count FROM likes WHERE article_id = ?"
-  ).bind(id).first();
+  )
+    .bind(id)
+    .first();
   return Response.json({
     id,
-    count: row?.count ?? 0
+    count: row?.count ?? 0,
   });
 }, "onRequestGet");
 var onRequestPost = /* @__PURE__ */ __name2(async ({ params, env: env2 }) => {
@@ -1314,13 +1388,17 @@ var onRequestPost = /* @__PURE__ */ __name2(async ({ params, env: env2 }) => {
       ON CONFLICT(article_id)
       DO UPDATE SET count = count + 1
       `
-  ).bind(id).run();
+  )
+    .bind(id)
+    .run();
   const row = await env2.DB.prepare(
     "SELECT count FROM likes WHERE article_id = ?"
-  ).bind(id).first();
+  )
+    .bind(id)
+    .first();
   return Response.json({
     id,
-    count: row?.count ?? 0
+    count: row?.count ?? 0,
   });
 }, "onRequestPost");
 var routes = [
@@ -1329,36 +1407,36 @@ var routes = [
     mountPath: "/api/spotify",
     method: "GET",
     middlewares: [],
-    modules: [onRequestGet]
+    modules: [onRequestGet],
   },
   {
     routePath: "/api/spotify/recently-played",
     mountPath: "/api/spotify",
     method: "GET",
     middlewares: [],
-    modules: [onRequestGet2]
+    modules: [onRequestGet2],
   },
   {
     routePath: "/api/spotify/top-tracks",
     mountPath: "/api/spotify",
     method: "GET",
     middlewares: [],
-    modules: [onRequestGet3]
+    modules: [onRequestGet3],
   },
   {
     routePath: "/api/likes/:id",
     mountPath: "/api/likes",
     method: "GET",
     middlewares: [],
-    modules: [onRequestGet4]
+    modules: [onRequestGet4],
   },
   {
     routePath: "/api/likes/:id",
     mountPath: "/api/likes",
     method: "POST",
     middlewares: [],
-    modules: [onRequestPost]
-  }
+    modules: [onRequestPost],
+  },
 ];
 function lexer(str) {
   var tokens = [];
@@ -1388,9 +1466,9 @@ function lexer(str) {
         var code = str.charCodeAt(j);
         if (
           // `0-9`
-          code >= 48 && code <= 57 || // `A-Z`
-          code >= 65 && code <= 90 || // `a-z`
-          code >= 97 && code <= 122 || // `_`
+          (code >= 48 && code <= 57) || // `A-Z`
+          (code >= 65 && code <= 90) || // `a-z`
+          (code >= 97 && code <= 122) || // `_`
           code === 95
         ) {
           name += str[j++];
@@ -1449,38 +1527,46 @@ function parse(str, options) {
     options = {};
   }
   var tokens = lexer(str);
-  var _a = options.prefixes, prefixes = _a === void 0 ? "./" : _a, _b = options.delimiter, delimiter = _b === void 0 ? "/#?" : _b;
+  var _a = options.prefixes,
+    prefixes = _a === void 0 ? "./" : _a,
+    _b = options.delimiter,
+    delimiter = _b === void 0 ? "/#?" : _b;
   var result = [];
   var key = 0;
   var i = 0;
   var path = "";
-  var tryConsume = /* @__PURE__ */ __name2(function(type) {
+  var tryConsume = /* @__PURE__ */ __name2(function (type) {
     if (i < tokens.length && tokens[i].type === type) return tokens[i++].value;
   }, "tryConsume");
-  var mustConsume = /* @__PURE__ */ __name2(function(type) {
+  var mustConsume = /* @__PURE__ */ __name2(function (type) {
     var value2 = tryConsume(type);
     if (value2 !== void 0) return value2;
-    var _a2 = tokens[i], nextType = _a2.type, index = _a2.index;
+    var _a2 = tokens[i],
+      nextType = _a2.type,
+      index = _a2.index;
     throw new TypeError(
-      "Unexpected ".concat(nextType, " at ").concat(index, ", expected ").concat(type)
+      "Unexpected "
+        .concat(nextType, " at ")
+        .concat(index, ", expected ")
+        .concat(type)
     );
   }, "mustConsume");
-  var consumeText = /* @__PURE__ */ __name2(function() {
+  var consumeText = /* @__PURE__ */ __name2(function () {
     var result2 = "";
     var value2;
-    while (value2 = tryConsume("CHAR") || tryConsume("ESCAPED_CHAR")) {
+    while ((value2 = tryConsume("CHAR") || tryConsume("ESCAPED_CHAR"))) {
       result2 += value2;
     }
     return result2;
   }, "consumeText");
-  var isSafe = /* @__PURE__ */ __name2(function(value2) {
+  var isSafe = /* @__PURE__ */ __name2(function (value2) {
     for (var _i = 0, delimiter_1 = delimiter; _i < delimiter_1.length; _i++) {
       var char2 = delimiter_1[_i];
       if (value2.indexOf(char2) > -1) return true;
     }
     return false;
   }, "isSafe");
-  var safePattern = /* @__PURE__ */ __name2(function(prefix2) {
+  var safePattern = /* @__PURE__ */ __name2(function (prefix2) {
     var prev = result[result.length - 1];
     var prevText = prefix2 || (prev && typeof prev === "string" ? prev : "");
     if (prev && !prevText) {
@@ -1493,7 +1579,9 @@ function parse(str, options) {
     }
     if (!prevText || isSafe(prevText))
       return "[^".concat(escapeString(delimiter), "]+?");
-    return "(?:(?!".concat(escapeString(prevText), ")[^").concat(escapeString(delimiter), "])+?");
+    return "(?:(?!"
+      .concat(escapeString(prevText), ")[^")
+      .concat(escapeString(delimiter), "])+?");
   }, "safePattern");
   while (i < tokens.length) {
     var char = tryConsume("CHAR");
@@ -1514,7 +1602,7 @@ function parse(str, options) {
         prefix,
         suffix: "",
         pattern: pattern || safePattern(prefix),
-        modifier: tryConsume("MODIFIER") || ""
+        modifier: tryConsume("MODIFIER") || "",
       });
       continue;
     }
@@ -1539,7 +1627,7 @@ function parse(str, options) {
         pattern: name_1 && !pattern_1 ? safePattern(prefix) : pattern_1,
         prefix,
         suffix,
-        modifier: tryConsume("MODIFIER") || ""
+        modifier: tryConsume("MODIFIER") || "",
       });
       continue;
     }
@@ -1560,21 +1648,28 @@ function regexpToFunction(re, keys, options) {
   if (options === void 0) {
     options = {};
   }
-  var _a = options.decode, decode = _a === void 0 ? function(x) {
-    return x;
-  } : _a;
-  return function(pathname) {
+  var _a = options.decode,
+    decode =
+      _a === void 0
+        ? function (x) {
+            return x;
+          }
+        : _a;
+  return function (pathname) {
     var m = re.exec(pathname);
     if (!m) return false;
-    var path = m[0], index = m.index;
+    var path = m[0],
+      index = m.index;
     var params = /* @__PURE__ */ Object.create(null);
-    var _loop_1 = /* @__PURE__ */ __name2(function(i2) {
+    var _loop_1 = /* @__PURE__ */ __name2(function (i2) {
       if (m[i2] === void 0) return "continue";
       var key = keys[i2 - 1];
       if (key.modifier === "*" || key.modifier === "+") {
-        params[key.name] = m[i2].split(key.prefix + key.suffix).map(function(value) {
-          return decode(value, key);
-        });
+        params[key.name] = m[i2]
+          .split(key.prefix + key.suffix)
+          .map(function (value) {
+            return decode(value, key);
+          });
       } else {
         params[key.name] = decode(m[i2], key);
       }
@@ -1609,7 +1704,7 @@ function regexpToRegexp(path, keys) {
       prefix: "",
       suffix: "",
       modifier: "",
-      pattern: ""
+      pattern: "",
     });
     execResult = groupsRegex.exec(path.source);
   }
@@ -1618,7 +1713,7 @@ function regexpToRegexp(path, keys) {
 __name(regexpToRegexp, "regexpToRegexp");
 __name2(regexpToRegexp, "regexpToRegexp");
 function arrayToRegexp(paths, keys, options) {
-  var parts = paths.map(function(path) {
+  var parts = paths.map(function (path) {
     return pathToRegexp(path, keys, options).source;
   });
   return new RegExp("(?:".concat(parts.join("|"), ")"), flags(options));
@@ -1634,9 +1729,23 @@ function tokensToRegexp(tokens, keys, options) {
   if (options === void 0) {
     options = {};
   }
-  var _a = options.strict, strict = _a === void 0 ? false : _a, _b = options.start, start = _b === void 0 ? true : _b, _c = options.end, end = _c === void 0 ? true : _c, _d = options.encode, encode = _d === void 0 ? function(x) {
-    return x;
-  } : _d, _e = options.delimiter, delimiter = _e === void 0 ? "/#?" : _e, _f = options.endsWith, endsWith = _f === void 0 ? "" : _f;
+  var _a = options.strict,
+    strict = _a === void 0 ? false : _a,
+    _b = options.start,
+    start = _b === void 0 ? true : _b,
+    _c = options.end,
+    end = _c === void 0 ? true : _c,
+    _d = options.encode,
+    encode =
+      _d === void 0
+        ? function (x) {
+            return x;
+          }
+        : _d,
+    _e = options.delimiter,
+    delimiter = _e === void 0 ? "/#?" : _e,
+    _f = options.endsWith,
+    endsWith = _f === void 0 ? "" : _f;
   var endsWithRe = "[".concat(escapeString(endsWith), "]|$");
   var delimiterRe = "[".concat(escapeString(delimiter), "]");
   var route = start ? "^" : "";
@@ -1652,9 +1761,20 @@ function tokensToRegexp(tokens, keys, options) {
         if (prefix || suffix) {
           if (token.modifier === "+" || token.modifier === "*") {
             var mod = token.modifier === "*" ? "?" : "";
-            route += "(?:".concat(prefix, "((?:").concat(token.pattern, ")(?:").concat(suffix).concat(prefix, "(?:").concat(token.pattern, "))*)").concat(suffix, ")").concat(mod);
+            route += "(?:"
+              .concat(prefix, "((?:")
+              .concat(token.pattern, ")(?:")
+              .concat(suffix)
+              .concat(prefix, "(?:")
+              .concat(token.pattern, "))*)")
+              .concat(suffix, ")")
+              .concat(mod);
           } else {
-            route += "(?:".concat(prefix, "(").concat(token.pattern, ")").concat(suffix, ")").concat(token.modifier);
+            route += "(?:"
+              .concat(prefix, "(")
+              .concat(token.pattern, ")")
+              .concat(suffix, ")")
+              .concat(token.modifier);
           }
         } else {
           if (token.modifier === "+" || token.modifier === "*") {
@@ -1668,7 +1788,10 @@ function tokensToRegexp(tokens, keys, options) {
           route += "(".concat(token.pattern, ")").concat(token.modifier);
         }
       } else {
-        route += "(?:".concat(prefix).concat(suffix, ")").concat(token.modifier);
+        route += "(?:"
+          .concat(prefix)
+          .concat(suffix, ")")
+          .concat(token.modifier);
       }
     }
   }
@@ -1677,7 +1800,10 @@ function tokensToRegexp(tokens, keys, options) {
     route += !options.endsWith ? "$" : "(?=".concat(endsWithRe, ")");
   } else {
     var endToken = tokens[tokens.length - 1];
-    var isEndDelimited = typeof endToken === "string" ? delimiterRe.indexOf(endToken[endToken.length - 1]) > -1 : endToken === void 0;
+    var isEndDelimited =
+      typeof endToken === "string"
+        ? delimiterRe.indexOf(endToken[endToken.length - 1]) > -1
+        : endToken === void 0;
     if (!strict) {
       route += "(?:".concat(delimiterRe, "(?=").concat(endsWithRe, "))?");
     }
@@ -1719,21 +1845,25 @@ function* executeRequest(request) {
       continue;
     }
     const routeMatcher = match(route.routePath.replace(escapeRegex, "\\$&"), {
-      end: false
+      end: false,
     });
     const mountMatcher = match(route.mountPath.replace(escapeRegex, "\\$&"), {
-      end: false
+      end: false,
     });
-    const matchResult = routeMatcher(requestPath) || routeMatcher(normalizedRequestPath);
+    const matchResult =
+      routeMatcher(requestPath) || routeMatcher(normalizedRequestPath);
     const originalMountMatch = mountMatcher(requestPath);
-    const mountMatchResult = originalMountMatch || mountMatcher(normalizedRequestPath);
+    const mountMatchResult =
+      originalMountMatch || mountMatcher(normalizedRequestPath);
     if (matchResult && mountMatchResult) {
-      const path = originalMountMatch ? originalMountMatch.path : getOriginalPathPrefix(requestPath, mountMatchResult.path);
+      const path = originalMountMatch
+        ? originalMountMatch.path
+        : getOriginalPathPrefix(requestPath, mountMatchResult.path);
       for (const handler of route.middlewares.flat()) {
         yield {
           handler,
           params: matchResult.params,
-          path
+          path,
         };
       }
     }
@@ -1743,10 +1873,10 @@ function* executeRequest(request) {
       continue;
     }
     const routeMatcher = match(route.routePath.replace(escapeRegex, "\\$&"), {
-      end: true
+      end: true,
     });
     const mountMatcher = match(route.mountPath.replace(escapeRegex, "\\$&"), {
-      end: false
+      end: false,
     });
     const matchResult = routeMatcher(requestPath);
     const mountMatchResult = mountMatcher(requestPath);
@@ -1755,7 +1885,7 @@ function* executeRequest(request) {
         yield {
           handler,
           params: matchResult.params,
-          path: matchResult.path
+          path: matchResult.path,
         };
       }
       break;
@@ -1799,7 +1929,7 @@ var pages_template_worker_default = {
           waitUntil: workerContext.waitUntil.bind(workerContext),
           passThroughOnException: /* @__PURE__ */ __name2(() => {
             isFailOpen = true;
-          }, "passThroughOnException")
+          }, "passThroughOnException"),
         };
         const response = await handler(context2);
         if (!(response instanceof Response)) {
@@ -1823,16 +1953,15 @@ var pages_template_worker_default = {
       }
       throw error3;
     }
-  }
+  },
 };
 var cloneResponse = /* @__PURE__ */ __name2(
-  (response) => (
+  (response) =>
     // https://fetch.spec.whatwg.org/#null-body-status
     new Response(
       [101, 204, 205, 304].includes(response.status) ? null : response.body,
       response
-    )
-  ),
+    ),
   "cloneResponse"
 );
 var drainBody = /* @__PURE__ */ __name2(
@@ -1843,8 +1972,7 @@ var drainBody = /* @__PURE__ */ __name2(
       try {
         if (request.body !== null && !request.bodyUsed) {
           const reader = request.body.getReader();
-          while (!(await reader.read()).done) {
-          }
+          while (!(await reader.read()).done) {}
         }
       } catch (e) {
         console.error("Failed to drain the unused request body.", e);
@@ -1859,7 +1987,7 @@ function reduceError(e) {
     name: e?.name,
     message: e?.message ?? String(e),
     stack: e?.stack,
-    cause: e?.cause === void 0 ? void 0 : reduceError(e.cause)
+    cause: e?.cause === void 0 ? void 0 : reduceError(e.cause),
   };
 }
 __name(reduceError, "reduceError");
@@ -1873,7 +2001,7 @@ var jsonError = /* @__PURE__ */ __name2(
       const body = JSON.stringify(error3);
       const headers = {
         "Content-Type": "application/json",
-        "MF-Experimental-Error-Stack": "true"
+        "MF-Experimental-Error-Stack": "true",
       };
       const encoded = encodeURIComponent(body);
       if (encoded.length <= 8192) {
@@ -1887,7 +2015,7 @@ var jsonError = /* @__PURE__ */ __name2(
 var middleware_miniflare3_json_error_default = jsonError;
 var __INTERNAL_WRANGLER_MIDDLEWARE__ = [
   middleware_ensure_req_body_drained_default,
-  middleware_miniflare3_json_error_default
+  middleware_miniflare3_json_error_default,
 ];
 var middleware_insertion_facade_default = pages_template_worker_default;
 var __facade_middleware__ = [];
@@ -1902,7 +2030,7 @@ function __facade_invokeChain__(request, env2, ctx, dispatch, middlewareChain) {
     dispatch,
     next(newRequest, newEnv) {
       return __facade_invokeChain__(newRequest, newEnv, ctx, dispatch, tail);
-    }
+    },
   };
   return head(request, env2, ctx, middlewareCtx);
 }
@@ -1911,7 +2039,7 @@ __name2(__facade_invokeChain__, "__facade_invokeChain__");
 function __facade_invoke__(request, env2, ctx, dispatch, finalMiddleware) {
   return __facade_invokeChain__(request, env2, ctx, dispatch, [
     ...__facade_middleware__,
-    finalMiddleware
+    finalMiddleware,
   ]);
 }
 __name(__facade_invoke__, "__facade_invoke__");
@@ -1939,13 +2067,20 @@ var __Facade_ScheduledController__ = class ___Facade_ScheduledController__ {
   }
 };
 function wrapExportedHandler(worker) {
-  if (__INTERNAL_WRANGLER_MIDDLEWARE__ === void 0 || __INTERNAL_WRANGLER_MIDDLEWARE__.length === 0) {
+  if (
+    __INTERNAL_WRANGLER_MIDDLEWARE__ === void 0 ||
+    __INTERNAL_WRANGLER_MIDDLEWARE__.length === 0
+  ) {
     return worker;
   }
   for (const middleware of __INTERNAL_WRANGLER_MIDDLEWARE__) {
     __facade_register__(middleware);
   }
-  const fetchDispatcher = /* @__PURE__ */ __name2(function(request, env2, ctx) {
+  const fetchDispatcher = /* @__PURE__ */ __name2(function (
+    request,
+    env2,
+    ctx
+  ) {
     if (worker.fetch === void 0) {
       throw new Error("Handler does not export a fetch() function.");
     }
@@ -1954,25 +2089,27 @@ function wrapExportedHandler(worker) {
   return {
     ...worker,
     fetch(request, env2, ctx) {
-      const dispatcher = /* @__PURE__ */ __name2(function(type, init) {
+      const dispatcher = /* @__PURE__ */ __name2(function (type, init) {
         if (type === "scheduled" && worker.scheduled !== void 0) {
           const controller = new __Facade_ScheduledController__(
             Date.now(),
             init.cron ?? "",
-            () => {
-            }
+            () => {}
           );
           return worker.scheduled(controller, env2, ctx);
         }
       }, "dispatcher");
       return __facade_invoke__(request, env2, ctx, dispatcher, fetchDispatcher);
-    }
+    },
   };
 }
 __name(wrapExportedHandler, "wrapExportedHandler");
 __name2(wrapExportedHandler, "wrapExportedHandler");
 function wrapWorkerEntrypoint(klass) {
-  if (__INTERNAL_WRANGLER_MIDDLEWARE__ === void 0 || __INTERNAL_WRANGLER_MIDDLEWARE__.length === 0) {
+  if (
+    __INTERNAL_WRANGLER_MIDDLEWARE__ === void 0 ||
+    __INTERNAL_WRANGLER_MIDDLEWARE__.length === 0
+  ) {
     return klass;
   }
   for (const middleware of __INTERNAL_WRANGLER_MIDDLEWARE__) {
@@ -1992,8 +2129,7 @@ function wrapWorkerEntrypoint(klass) {
         const controller = new __Facade_ScheduledController__(
           Date.now(),
           init.cron ?? "",
-          () => {
-          }
+          () => {}
         );
         return super.scheduled(controller);
       }
@@ -2020,21 +2156,23 @@ if (typeof middleware_insertion_facade_default === "object") {
 var middleware_loader_entry_default = WRAPPED_ENTRY;
 
 // ../../AppData/Local/npm-cache/_npx/32026684e21afda6/node_modules/wrangler/templates/middleware/middleware-ensure-req-body-drained.ts
-var drainBody2 = /* @__PURE__ */ __name(async (request, env2, _ctx, middlewareCtx) => {
-  try {
-    return await middlewareCtx.next(request, env2);
-  } finally {
+var drainBody2 = /* @__PURE__ */ __name(
+  async (request, env2, _ctx, middlewareCtx) => {
     try {
-      if (request.body !== null && !request.bodyUsed) {
-        const reader = request.body.getReader();
-        while (!(await reader.read()).done) {
+      return await middlewareCtx.next(request, env2);
+    } finally {
+      try {
+        if (request.body !== null && !request.bodyUsed) {
+          const reader = request.body.getReader();
+          while (!(await reader.read()).done) {}
         }
+      } catch (e) {
+        console.error("Failed to drain the unused request body.", e);
       }
-    } catch (e) {
-      console.error("Failed to drain the unused request body.", e);
     }
-  }
-}, "drainBody");
+  },
+  "drainBody"
+);
 var middleware_ensure_req_body_drained_default2 = drainBody2;
 
 // ../../AppData/Local/npm-cache/_npx/32026684e21afda6/node_modules/wrangler/templates/middleware/middleware-miniflare3-json-error.ts
@@ -2043,33 +2181,36 @@ function reduceError2(e) {
     name: e?.name,
     message: e?.message ?? String(e),
     stack: e?.stack,
-    cause: e?.cause === void 0 ? void 0 : reduceError2(e.cause)
+    cause: e?.cause === void 0 ? void 0 : reduceError2(e.cause),
   };
 }
 __name(reduceError2, "reduceError");
-var jsonError2 = /* @__PURE__ */ __name(async (request, env2, _ctx, middlewareCtx) => {
-  try {
-    return await middlewareCtx.next(request, env2);
-  } catch (e) {
-    const error3 = reduceError2(e);
-    const body = JSON.stringify(error3);
-    const headers = {
-      "Content-Type": "application/json",
-      "MF-Experimental-Error-Stack": "true"
-    };
-    const encoded = encodeURIComponent(body);
-    if (encoded.length <= 8192) {
-      headers["MF-Experimental-Error-Stack-Payload"] = encoded;
+var jsonError2 = /* @__PURE__ */ __name(
+  async (request, env2, _ctx, middlewareCtx) => {
+    try {
+      return await middlewareCtx.next(request, env2);
+    } catch (e) {
+      const error3 = reduceError2(e);
+      const body = JSON.stringify(error3);
+      const headers = {
+        "Content-Type": "application/json",
+        "MF-Experimental-Error-Stack": "true",
+      };
+      const encoded = encodeURIComponent(body);
+      if (encoded.length <= 8192) {
+        headers["MF-Experimental-Error-Stack-Payload"] = encoded;
+      }
+      return new Response(body, { status: 500, headers });
     }
-    return new Response(body, { status: 500, headers });
-  }
-}, "jsonError");
+  },
+  "jsonError"
+);
 var middleware_miniflare3_json_error_default2 = jsonError2;
 
 // .wrangler/tmp/bundle-jhMxoD/middleware-insertion-facade.js
 var __INTERNAL_WRANGLER_MIDDLEWARE__2 = [
   middleware_ensure_req_body_drained_default2,
-  middleware_miniflare3_json_error_default2
+  middleware_miniflare3_json_error_default2,
 ];
 var middleware_insertion_facade_default2 = middleware_loader_entry_default;
 
@@ -2079,13 +2220,19 @@ function __facade_register__2(...args) {
   __facade_middleware__2.push(...args.flat());
 }
 __name(__facade_register__2, "__facade_register__");
-function __facade_invokeChain__2(request, env2, ctx, dispatch, middlewareChain) {
+function __facade_invokeChain__2(
+  request,
+  env2,
+  ctx,
+  dispatch,
+  middlewareChain
+) {
   const [head, ...tail] = middlewareChain;
   const middlewareCtx = {
     dispatch,
     next(newRequest, newEnv) {
       return __facade_invokeChain__2(newRequest, newEnv, ctx, dispatch, tail);
-    }
+    },
   };
   return head(request, env2, ctx, middlewareCtx);
 }
@@ -2093,7 +2240,7 @@ __name(__facade_invokeChain__2, "__facade_invokeChain__");
 function __facade_invoke__2(request, env2, ctx, dispatch, finalMiddleware) {
   return __facade_invokeChain__2(request, env2, ctx, dispatch, [
     ...__facade_middleware__2,
-    finalMiddleware
+    finalMiddleware,
   ]);
 }
 __name(__facade_invoke__2, "__facade_invoke__");
@@ -2119,13 +2266,16 @@ var __Facade_ScheduledController__2 = class ___Facade_ScheduledController__2 {
   }
 };
 function wrapExportedHandler2(worker) {
-  if (__INTERNAL_WRANGLER_MIDDLEWARE__2 === void 0 || __INTERNAL_WRANGLER_MIDDLEWARE__2.length === 0) {
+  if (
+    __INTERNAL_WRANGLER_MIDDLEWARE__2 === void 0 ||
+    __INTERNAL_WRANGLER_MIDDLEWARE__2.length === 0
+  ) {
     return worker;
   }
   for (const middleware of __INTERNAL_WRANGLER_MIDDLEWARE__2) {
     __facade_register__2(middleware);
   }
-  const fetchDispatcher = /* @__PURE__ */ __name(function(request, env2, ctx) {
+  const fetchDispatcher = /* @__PURE__ */ __name(function (request, env2, ctx) {
     if (worker.fetch === void 0) {
       throw new Error("Handler does not export a fetch() function.");
     }
@@ -2134,24 +2284,32 @@ function wrapExportedHandler2(worker) {
   return {
     ...worker,
     fetch(request, env2, ctx) {
-      const dispatcher = /* @__PURE__ */ __name(function(type, init) {
+      const dispatcher = /* @__PURE__ */ __name(function (type, init) {
         if (type === "scheduled" && worker.scheduled !== void 0) {
           const controller = new __Facade_ScheduledController__2(
             Date.now(),
             init.cron ?? "",
-            () => {
-            }
+            () => {}
           );
           return worker.scheduled(controller, env2, ctx);
         }
       }, "dispatcher");
-      return __facade_invoke__2(request, env2, ctx, dispatcher, fetchDispatcher);
-    }
+      return __facade_invoke__2(
+        request,
+        env2,
+        ctx,
+        dispatcher,
+        fetchDispatcher
+      );
+    },
   };
 }
 __name(wrapExportedHandler2, "wrapExportedHandler");
 function wrapWorkerEntrypoint2(klass) {
-  if (__INTERNAL_WRANGLER_MIDDLEWARE__2 === void 0 || __INTERNAL_WRANGLER_MIDDLEWARE__2.length === 0) {
+  if (
+    __INTERNAL_WRANGLER_MIDDLEWARE__2 === void 0 ||
+    __INTERNAL_WRANGLER_MIDDLEWARE__2.length === 0
+  ) {
     return klass;
   }
   for (const middleware of __INTERNAL_WRANGLER_MIDDLEWARE__2) {
@@ -2171,8 +2329,7 @@ function wrapWorkerEntrypoint2(klass) {
         const controller = new __Facade_ScheduledController__2(
           Date.now(),
           init.cron ?? "",
-          () => {
-          }
+          () => {}
         );
         return super.scheduled(controller);
       }
@@ -2198,6 +2355,6 @@ if (typeof middleware_insertion_facade_default2 === "object") {
 var middleware_loader_entry_default2 = WRAPPED_ENTRY2;
 export {
   __INTERNAL_WRANGLER_MIDDLEWARE__2 as __INTERNAL_WRANGLER_MIDDLEWARE__,
-  middleware_loader_entry_default2 as default
+  middleware_loader_entry_default2 as default,
 };
 //# sourceMappingURL=functionsWorker-0.8877041254304227.js.map
