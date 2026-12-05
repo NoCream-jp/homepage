@@ -31,6 +31,10 @@ const tocItems = headings
 const description =
   post.data.description || `${post.data.title}についての記事です。`;
 const image = post.data.image || "/brand/ogp-image.png";
+const contentImages =
+  post.data.images?.map((image) =>
+    typeof image === "string" ? image : image.src
+  ) ?? [];
 
 const d = post.data.date;
 const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
@@ -53,7 +57,7 @@ const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2,
       >
         <div class="mx-auto flex min-h-0 w-full flex-1 flex-col">
           <div
-            class="mt-1 flex items-baseline justify-between border-b border-(--site-border) pr-1 pb-3"
+            class="mt-1 flex flex-col items-baseline justify-between border-b border-(--site-border) pr-1 pb-3 lg:flex-row"
           >
             <h1 class="text-[1.0rem] font-normal text-zinc-800 lg:text-xl">
               {post.data.title}
@@ -76,7 +80,10 @@ const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2,
                   <article
                     class="blog-content text-[15px] leading-normal tracking-wide text-zinc-800 md:text-base"
                   >
-                    <Content components={{ Highlight, ExternalLink }} />
+                    <Content
+                      components={{ Highlight, ExternalLink }}
+                      contentImages={contentImages}
+                    />
                   </article>
                 </section>
               </div>

@@ -3,15 +3,22 @@ title: "琵琶湖の頂点捕食者になってきました"
 date: 2026-12-05
 tags: ["life", "lab"]
 draft: false
-images: ["./images/kodaiji.png", "./images/monument.png", "./images/neneroad.png", "./images/soba.png"]
-
+images:
+  [
+    "./images/kodaiji.png",
+    "./images/monument.png",
+    "./images/neneroad.png",
+    "./images/soba.png",
+  ]
 ---
 
 import Highlight from "/src/components/Highlight.astro";
 import ExternalLink from "/src/components/ExternalLink.astro";
 import ImageStack from "/src/components/ImageStack.astro";
 
-{/* <ImageStack images={image}/> */}
+<div class="flex w-full items-center justify-center">
+  <ImageStack images={props.contentImages} maxWidth="250px" />
+</div>
 
 ## 研究室旅行
 
