@@ -125,20 +125,25 @@ function createOverlay({
 }) {
   const titleLines = wrapTitle(title, 23);
   const titleFontSize = title.length > 30 ? 38 : 44;
-  const titleStartY = 258;
-  const titleLineHeight = 52;
-  const dateY = titleStartY + titleLines.length * titleLineHeight + 34;
+  const titleStartY = 366;
+  const titleLineHeight = 42;
+  const metadataStartY = titleStartY + titleLines.length * titleLineHeight + 20;
 
   return Buffer.from(`
     <svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <linearGradient id="lowerFade" x1="0" y1="220" x2="0" y2="${HEIGHT}" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.12" />
+          <stop offset="0.72" stop-color="#ffffff" stop-opacity="0.62" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.92" />
+        </linearGradient>
         <pattern id="mesh" width="30" height="30" patternUnits="userSpaceOnUse">
-          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.52" stroke-width="1" />
+          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.42" stroke-width="1" />
         </pattern>
       </defs>
-      <rect width="${WIDTH}" height="${HEIGHT}" fill="#ffffff" fill-opacity="0.22" />
-      <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#mesh)" opacity="0.72" />
-      <rect x="38" y="38" width="924" height="554" rx="28" fill="#ffffff" fill-opacity="0.76" stroke="#ffffff" stroke-opacity="0.9" stroke-width="2" />
+      <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#lowerFade)" />
+      <rect x="0" y="315" width="${WIDTH}" height="315" fill="url(#mesh)" opacity="0.62" />
       <image href="${logoDataUri}" x="808" y="66" width="116" height="116" preserveAspectRatio="xMidYMid meet" />
       <text x="72" y="112" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="26" font-weight="700">mi-nato.com</text>
       <text x="72" y="${titleStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="700">
@@ -149,9 +154,9 @@ function createOverlay({
           )
           .join("")}
       </text>
-      <line x1="72" y1="${dateY + 18}" x2="928" y2="${dateY + 18}" stroke="#17202a" stroke-opacity="0.22" />
-      <text x="72" y="${dateY + 52}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="24">公開日: ${escapeXml(date)}</text>
-      <text x="72" y="${dateY + 98}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="20">${escapeXml(url)}</text>
+      <line x1="72" y1="${metadataStartY - 26}" x2="928" y2="${metadataStartY - 26}" stroke="#17202a" stroke-opacity="0.22" />
+      <text x="72" y="${metadataStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="24">公開日: ${escapeXml(date)}</text>
+      <text x="72" y="${metadataStartY + 38}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="20">${escapeXml(url)}</text>
     </svg>
   `);
 }
