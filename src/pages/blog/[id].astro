@@ -29,9 +29,7 @@ const tocItems = headings
 
 const description =
   post.data.description || `${post.data.title}についての記事です。`;
-const ogImage = post.data.images?.length
-  ? new URL(`/og/${post.id}.png`, Astro.site ?? Astro.url).href
-  : undefined;
+const ogImage = new URL(`/og/${post.id}.png`, Astro.site ?? Astro.url).href;
 const contentImages =
   post.data.images?.map((image) =>
     typeof image === "string" ? image : image.src
