@@ -227,9 +227,13 @@
     track: SpotifyTrack,
     className = "text-sm font-medium"
   ): HTMLElement {
-    const content = createElement("span", "truncate", track.name);
+    const content = createElement(
+      "span",
+      "block min-w-0 truncate",
+      track.name
+    );
     if (!track.spotifyUrl) {
-      content.className = `truncate ${className}`;
+      content.className = `block min-w-0 truncate ${className}`;
       return content;
     }
 
@@ -237,7 +241,7 @@
     link.href = track.spotifyUrl;
     link.target = "_blank";
     link.rel = "noreferrer noopener";
-    link.className = `${className} hover-color truncate transition-colors`;
+    link.className = `${className} block min-w-0 truncate hover-color transition-colors`;
     link.appendChild(content);
     return link;
   }
