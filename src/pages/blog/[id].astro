@@ -27,10 +27,11 @@ const tocItems = headings
   .filter(({ depth }) => depth === 2 || depth === 3)
   .map(({ depth, slug, text }) => ({ depth, slug, text }));
 
-// OGP meta (kept for Layout props)
 const description =
   post.data.description || `${post.data.title}についての記事です。`;
-const image = post.data.image || "/brand/ogp-image.png";
+const ogImage = post.data.images?.length
+  ? new URL(`/og/${post.id}.png`, Astro.site ?? Astro.url).href
+  : undefined;
 const contentImages =
   post.data.images?.map((image) =>
     typeof image === "string" ? image : image.src
@@ -40,7 +41,13 @@ const d = post.data.date;
 const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
 ---
 
-<Layout title={`${post.data.title} | mi-nato.com`} description={description}>
+<Layout
+  title={`${post.data.title} | mi-nato.com`}
+  description={description}
+  ogImage={ogImage}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+>
   <div class="flex flex-col lg:h-full lg:min-h-0">
     <div class="flex flex-col lg:min-h-0 lg:flex-1 lg:flex-row">
       <!-- 左 -->
