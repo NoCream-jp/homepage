@@ -139,14 +139,10 @@ function createOverlay({
           <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.98" />
           <stop offset="1" stop-color="#ffffff" stop-opacity="0.99" />
         </linearGradient>
-        <pattern id="mesh" width="44" height="44" patternUnits="userSpaceOnUse">
-          <path d="M 0 0 L 44 44 M 44 0 L 0 44" fill="none" stroke="#64748b" stroke-opacity="0.22" stroke-width="1.5" />
-        </pattern>
       </defs>
       <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#lowerFade)" />
-      <rect x="0" y="270" width="${WIDTH}" height="360" fill="url(#mesh)" opacity="0.72" />
-      <rect x="820" y="484" width="112" height="112" rx="56" fill="#17202a" opacity="0.96" />
-      <image href="${logoDataUri}" x="826" y="490" width="100" height="100" preserveAspectRatio="xMidYMid meet" />
+      <circle cx="876" cy="540" r="53" fill="#ffffff" stroke="#17202a" stroke-width="2" />
+      <image href="${logoDataUri}" x="828" y="492" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
       <rect x="72" y="328" width="72" height="6" rx="3" fill="#64748b" />
       <text x="72" y="${titleStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="700">
         ${titleLines
@@ -157,8 +153,8 @@ function createOverlay({
           .join("")}
       </text>
       <line x1="72" y1="${metadataStartY - 24}" x2="788" y2="${metadataStartY - 24}" stroke="#17202a" stroke-opacity="0.2" />
-      <text x="72" y="${metadataStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="23" font-weight="600">公開日: ${escapeXml(date)}</text>
-      <text x="72" y="${metadataStartY + 38}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="19">${escapeXml(url)}</text>
+      <text x="72" y="${metadataStartY}" fill="#334155" fill-opacity="0.84" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="23" font-weight="600">公開日: ${escapeXml(date)}</text>
+      <text x="72" y="${metadataStartY + 38}" fill="#475569" fill-opacity="0.76" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="19">${escapeXml(url)}</text>
     </svg>
   `);
 }
