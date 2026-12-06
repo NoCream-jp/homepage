@@ -143,11 +143,11 @@ function createOverlay({
   return Buffer.from(`
     <svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="metadataFade" x1="0" y1="220" x2="0" y2="${HEIGHT}" gradientUnits="userSpaceOnUse">
+        <linearGradient id="metadataFade" x1="0" y1="70" x2="0" y2="${HEIGHT}" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.72" />
-          <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.94" />
-          <stop offset="1" stop-color="#ffffff" stop-opacity="0.98" />
+          <stop offset="0.50" stop-color="#ffffff" stop-opacity="0.88" />
+          <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.96" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.99" />
         </linearGradient>
       </defs>
       <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#metadataFade)" />
