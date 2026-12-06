@@ -5,6 +5,8 @@ import sharp from "sharp";
 
 const WIDTH = 1000;
 const HEIGHT = 630;
+const SAFE_AREA_SIZE = HEIGHT;
+const SAFE_AREA_LEFT = (WIDTH - SAFE_AREA_SIZE) / 2;
 
 export type ArticleImage =
   | string
@@ -123,41 +125,44 @@ function createOverlay({
   url: string;
   logoDataUri: string;
 }) {
-  const titleLines = wrapTitle(title, 18);
-  const titleFontSize = titleLines.length > 2 ? 34 : 40;
-  const titleLineHeight = 40;
-  const titleBottomY = 486;
+  const titleLines = wrapTitle(title, 17);
+  const titleFontSize = titleLines.length > 2 ? 26 : 29;
+  const titleLineHeight = 32;
+  const titleBottomY = 490;
   const titleStartY = titleBottomY - (titleLines.length - 1) * titleLineHeight;
+  const iconSize = 58;
+  const contentLeft = SAFE_AREA_LEFT + 25;
+  const contentRight = SAFE_AREA_LEFT + SAFE_AREA_SIZE - 25;
+  const iconCenterX = contentLeft + 35;
   const iconCenterY =
     titleStartY + ((titleLines.length - 1) * titleLineHeight) / 2;
-  const dateY = 552;
-  const urlY = 608;
+  const titleX = contentLeft + 84;
+  const dateY = 528;
+  const urlY = 566;
 
   return Buffer.from(`
     <svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="lowerFade" x1="0" y1="190" x2="0" y2="${HEIGHT}" gradientUnits="userSpaceOnUse">
+        <linearGradient id="metadataFade" x1="0" y1="220" x2="0" y2="${HEIGHT}" gradientUnits="userSpaceOnUse">
           <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
-          <stop offset="0.25" stop-color="#ffffff" stop-opacity="0.14" />
-          <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.88" />
-          <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.98" />
-          <stop offset="1" stop-color="#ffffff" stop-opacity="0.99" />
+          <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.72" />
+          <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.94" />
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0.98" />
         </linearGradient>
       </defs>
-      <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#lowerFade)" />
-      <circle cx="120" cy="${iconCenterY}" r="47" fill="#ffffff" stroke="#17202a" stroke-width="2" />
-      <image href="${logoDataUri}" x="76" y="${iconCenterY - 44}" width="88" height="88" preserveAspectRatio="xMidYMid meet" />
-      <text x="184" y="${titleStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="700">
+      <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#metadataFade)" />
+      <circle cx="${iconCenterX}" cy="${iconCenterY}" r="30" fill="#ffffff" stroke="#475569" stroke-width="1" />
+      <image href="${logoDataUri}" x="${iconCenterX - iconSize / 2}" y="${iconCenterY - iconSize / 2}" width="${iconSize}" height="${iconSize}" preserveAspectRatio="xMidYMid meet" />
+      <text x="${titleX}" y="${titleStartY}" fill="#334155" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="400">
         ${titleLines
           .map(
             (line, index) =>
-              `<tspan x="184" dy="${index === 0 ? 0 : titleLineHeight}">${escapeXml(line)}</tspan>`
+              `<tspan x="${titleX}" dy="${index === 0 ? 0 : titleLineHeight}">${escapeXml(line)}</tspan>`
           )
           .join("")}
       </text>
-      <line x1="72" y1="524" x2="928" y2="524" stroke="#17202a" stroke-opacity="0.16" />
-      <text x="928" y="${dateY}" text-anchor="end" fill="#334155" fill-opacity="0.84" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="23" font-weight="600">公開日: ${escapeXml(date)}</text>
-      <text x="72" y="${urlY}" fill="#475569" fill-opacity="0.76" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="19">${escapeXml(url)}</text>
+      <text x="${contentRight}" y="${dateY}" text-anchor="end" fill="#64748b" fill-opacity="0.82" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="17" font-weight="400">公開日: ${escapeXml(date)}</text>
+      <text x="${contentLeft}" y="${urlY}" fill="#94a3b8" fill-opacity="0.9" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="15" font-weight="400">${escapeXml(url)}</text>
     </svg>
   `);
 }
@@ -176,14 +181,14 @@ export async function createArticleOgImage({
   ]);
 
   const baseImage = await sharp(sourceBuffer)
-    .resize(WIDTH, HEIGHT, { fit: "cover", position: "attention" })
+    .resize(WIDTH, HEIGHT, { fit: "cover", position: "centre" })
     .png()
     .toBuffer();
   const overlay = createOverlay({
     title,
     date: formatDate(date),
     url,
-    logoDataUri: `data:image/png;base64,${logoBuffer.toString("base64")}`,
+    logoDataUri: `data:image/png;base64,${Buffer.from(logoBuffer).toString("base64")}`,
   });
 
   return sharp(baseImage)
