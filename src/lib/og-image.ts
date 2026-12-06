@@ -123,11 +123,15 @@ function createOverlay({
   url: string;
   logoDataUri: string;
 }) {
-  const titleLines = wrapTitle(title, 23);
+  const titleLines = wrapTitle(title, 18);
   const titleFontSize = titleLines.length > 2 ? 34 : 40;
-  const titleStartY = 402;
   const titleLineHeight = 40;
-  const metadataStartY = titleStartY + titleLines.length * titleLineHeight + 20;
+  const titleBottomY = 486;
+  const titleStartY = titleBottomY - (titleLines.length - 1) * titleLineHeight;
+  const iconCenterY =
+    titleStartY + ((titleLines.length - 1) * titleLineHeight) / 2;
+  const dateY = 552;
+  const urlY = 608;
 
   return Buffer.from(`
     <svg width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" xmlns="http://www.w3.org/2000/svg">
@@ -141,20 +145,19 @@ function createOverlay({
         </linearGradient>
       </defs>
       <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#lowerFade)" />
-      <circle cx="876" cy="540" r="53" fill="#ffffff" stroke="#17202a" stroke-width="2" />
-      <image href="${logoDataUri}" x="828" y="492" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
-      <rect x="72" y="328" width="72" height="6" rx="3" fill="#64748b" />
-      <text x="72" y="${titleStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="700">
+      <circle cx="120" cy="${iconCenterY}" r="47" fill="#ffffff" stroke="#17202a" stroke-width="2" />
+      <image href="${logoDataUri}" x="76" y="${iconCenterY - 44}" width="88" height="88" preserveAspectRatio="xMidYMid meet" />
+      <text x="184" y="${titleStartY}" fill="#17202a" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="${titleFontSize}" font-weight="700">
         ${titleLines
           .map(
             (line, index) =>
-              `<tspan x="72" dy="${index === 0 ? 0 : titleLineHeight}">${escapeXml(line)}</tspan>`
+              `<tspan x="184" dy="${index === 0 ? 0 : titleLineHeight}">${escapeXml(line)}</tspan>`
           )
           .join("")}
       </text>
-      <line x1="72" y1="${metadataStartY - 24}" x2="788" y2="${metadataStartY - 24}" stroke="#17202a" stroke-opacity="0.2" />
-      <text x="72" y="${metadataStartY}" fill="#334155" fill-opacity="0.84" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="23" font-weight="600">公開日: ${escapeXml(date)}</text>
-      <text x="72" y="${metadataStartY + 38}" fill="#475569" fill-opacity="0.76" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="19">${escapeXml(url)}</text>
+      <line x1="72" y1="524" x2="928" y2="524" stroke="#17202a" stroke-opacity="0.16" />
+      <text x="928" y="${dateY}" text-anchor="end" fill="#334155" fill-opacity="0.84" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="23" font-weight="600">公開日: ${escapeXml(date)}</text>
+      <text x="72" y="${urlY}" fill="#475569" fill-opacity="0.76" font-family="Arial, 'Yu Gothic', 'Noto Sans JP', sans-serif" font-size="19">${escapeXml(url)}</text>
     </svg>
   `);
 }
