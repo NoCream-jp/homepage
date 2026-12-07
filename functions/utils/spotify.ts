@@ -5,6 +5,7 @@ export interface SpotifyEnv {
 }
 
 export interface SpotifyTrackSummary {
+  id: string | null;
   name: string;
   artists: string[];
   albumName: string | null;
@@ -240,6 +241,7 @@ export function mapSpotifyTrack(value: unknown): SpotifyTrackSummary | null {
     : undefined;
 
   return {
+    id: typeof value.id === "string" && value.id ? value.id : null,
     name: value.name,
     artists,
     albumName: album && typeof album.name === "string" ? album.name : null,

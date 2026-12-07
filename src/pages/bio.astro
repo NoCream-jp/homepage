@@ -4,7 +4,7 @@ import LeftNav from "../components/LeftNav.astro";
 import ImageStack from "../components/ImageStack.astro";
 import LearningCard from "../components/LearningCard.astro";
 import ActionTimeline from "../components/ActionTimeline.astro";
-import SpotifyWeeklySummary from "../components/SpotifyWeeklySummary.astro";
+import SpotifyDataView from "../components/SpotifyDataView.astro";
 import { getCollection } from "astro:content";
 
 const title = "Minato Hayashi";
@@ -69,7 +69,7 @@ actions.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
                 id="spotify"
               >
                 <h2>What I'm listening NOW</h2>
-                <SpotifyWeeklySummary />
+                <SpotifyDataView />
               </section>
 
               <section class="mt-5 mb-2 flex w-full shrink-0 flex-col gap-4">
