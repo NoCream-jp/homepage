@@ -74,11 +74,11 @@ npx wrangler pages dev dist
 
 ### APIエンドポイント
 
-| エンドポイント                 | 内容                    | キャッシュ |
-| ------------------------------ | ----------------------- | ---------: |
-| `/api/spotify/now-playing`     | 現在再生中の楽曲        |       30秒 |
-| `/api/spotify/recently-played` | 直近7日間の再生履歴     |        5分 |
-| `/api/spotify/top-tracks`      | `short_term` のトップ曲 |      1時間 |
+| エンドポイント                 | 内容                       | キャッシュ |
+| ------------------------------ | -------------------------- | ---------: |
+| `/api/spotify/now-playing`     | 現在再生中の楽曲           |        5秒 |
+| `/api/spotify/recently-played` | 直近7日間の最新10曲        |       10秒 |
+| `/api/spotify/top-tracks`      | 直近7日間の再生回数トップ5 |       60秒 |
 
 FunctionsはAccess Tokenをクライアントへ返さず、Spotify APIのレスポンスから画面表示に必要な項目だけを抽出します。Refresh Tokenの更新、401時の再取得、429時の `Retry-After`、Spotify API障害時の個別エラー表示にも対応しています。
 

@@ -17,7 +17,7 @@ export const onRequestGet: PagesFunction<SpotifyEnv> = async ({
   request,
   env,
 }) =>
-  withPublicCache(request, 30, async () => {
+  withPublicCache(request, 5, async () => {
     try {
       const { response, data } =
         await spotifyFetchJson<CurrentlyPlayingResponse>(
