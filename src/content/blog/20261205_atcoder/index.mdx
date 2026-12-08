@@ -1,0 +1,95 @@
+---
+title: "ABC487(AtCoder)参加記"
+date: 2026-12-05
+tags: ["AtCoder"]
+draft: false
+images: ["./images/rate.png", "./images/wcpc_logo_white.svg"]
+---
+
+import ImageStack from "/src/components/ImageStack.astro";
+import Highlight from "/src/components/Highlight.astro";
+import ExternalLink from "/src/components/ExternalLink.astro";
+
+<div class="flex w-full items-center justify-center">
+  <ImageStack images={props.contentImages} maxWidth="250px" />
+</div>
+
+## 今週の参加記
+
+こんにちは。ABC487の参加記です。今回はD問題まで解くことができ、レートを大幅に上げられました！
+コーヒーも飲んでいなかったのに、なぜ集中できたのか。
+
+それはそうと、そろそろレートが頭打ちになりそうな感覚があります。E問題を安定して解けるようになるのは難しそう。
+今回の問題を見てもそう感じました。
+
+在学中に水色になれたらとっても嬉しいのですが、どうでしょうか。
+結果と問題へのアプローチを共有するべく、今回も書いていきます。
+
+[サークルの記事](https://wcpc.pages.dev)でも、ABC487回を担当したのでご覧いただければ幸いです。
+最近はメンバーの皆も積極的に執筆してくれて、嬉しい限り。なんだか僕のサークルへの参加頻度は落ちている気がしますが、気のせいでしょう。
+
+## 結果
+
+| 得点                                                                         | A                                       | B                                       | C                                                                            | D                                       | E   | F   | G   |
+| ---------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------- | --------------------------------------- | --- | --- | --- |
+| <span class="text-blue-700">1000</span><span class="text-red-600">(1)</span> | <span class="text-green-700">100</span> | <span class="text-green-700">200</span> | <span class="text-green-700">300</span><span class="text-red-600">(1)</span> | <span class="text-green-700">400</span> | -   | -   | -   |
+| <span class="text-zinc-700">64:50</span>                                     | 1:17                                    | 6:04                                    | 31:06                                                                        | 59:50                                   | -   | -   | -   |
+
+| パフォーマンス                                       | レート推移 | 新レート                                 |
+| ---------------------------------------------------- | ---------- | ---------------------------------------- |
+| <span class="text-cyan-500">1344</span> \( 1806位 \) | +29        | <span class="text-green-700">1112</span> |
+
+## 考察・所感
+
+### A問題
+
+if文を使うだけで解けます。
+特に触れるべきことはなかったので割愛。
+
+### B問題
+
+この図を見ます。
+
+![長方形の図](./images/rectangle.png)
+
+実はマンガで出会ったこの考え方。マンガと同じく $1+1/2+1/4+...$ の答えを10秒で出せないと死んでしまう状況になったら、$2$と答えられる自信がありません。
+が、AtCoderは優しいので制限時間が100分もあります。
+等比数列の和の公式をこねくり回すと初項の2倍という数字は得られますが、今回はたまたま手元に紙を用意していませんでした。
+
+### C問題
+
+C問題でこんなことが聞かれるのかと思いながら、渋々BFSを書きました。
+美しいやり方があるかもしれないと思いながら長いコードを書くのには、精神的にくるものがあります。
+が、時間内に通せればよし。
+
+### D問題
+
+最初まったくわからなかった問題でしたが、スタンプを二回しか押せないという制限から端っこに押すのは確定だよな…と考えを進め、「一番左上の点」「一番右下の点」同士を $S$ と $T$ で揃えないと達成できないことに気づけました。
+分かった後は頑張ってコーディングするだけです。実装したことのないアルゴリズムは利用しないので、比較的単純に書けました。
+
+E問題以降は分かりませんでした。もっと時間を残せれば…
+
+## 最後に
+
+毎週参加できていることが素晴らしい。と自分を褒めています。
+またお会いしましょう。
+
+### 関連リンク
+
+<ExternalLink
+  href="https://atcoder.jp/contests/abc487"
+  text="コンテストページ"
+  description="https://atcoder.jp/contests/abc487"
+/>
+
+<ExternalLink
+  href="https://atcoder.jp/users/Caffeineholic/history/share/abc487"
+  text="今回のコンテスト成績証"
+  description="https://atcoder.jp/users/Caffeineholic/history/share/abc487"
+/>
+
+<ExternalLink
+  href="https://wcpc.pages.dev"
+  text="和歌山大学競技プログラミングサークル公式HP"
+  description="https://wcpc.pages.dev"
+/>
