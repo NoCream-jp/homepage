@@ -123,7 +123,6 @@ const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2,
     transition: color 160ms ease;
   }
   :global(.blog-content a:not(.group)::after) {
-    content: "↗";
     display: inline-block;
     margin-left: 0.2em;
     font-size: 0.75em;
@@ -132,7 +131,7 @@ const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2,
     vertical-align: super;
   }
   :global(.blog-content a:not(.group):hover) {
-    color: var(--site-accent-hover);
+    color: var(--site-accent-soft);
   }
   :global(.blog-content h2) {
     font-size: 1.1rem;
