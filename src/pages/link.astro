@@ -89,14 +89,16 @@ const isActive = (href: string) => {
       const isDark = root.dataset.theme === "dark";
 
       buttons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(isDark));
+        button.setAttribute("aria-checked", String(isDark));
         button.setAttribute(
           "aria-label",
           isDark ? "Switch to light theme" : "Switch to dark theme"
         );
 
+        const thumb = button.querySelector("[data-theme-thumb]");
         const sunIcon = button.querySelector("[data-theme-sun]");
         const moonIcon = button.querySelector("[data-theme-moon]");
+        thumb?.classList.toggle("translate-x-7", isDark);
         sunIcon?.classList.toggle("hidden", isDark);
         moonIcon?.classList.toggle("hidden", !isDark);
       });
