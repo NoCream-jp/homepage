@@ -115,6 +115,25 @@ const formattedDate = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2,
   :global(.blog-content p) {
     margin-bottom: 0.5rem;
   }
+  :global(.blog-content a:not(.group)) {
+    color: var(--site-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 160ms ease;
+  }
+  :global(.blog-content a:not(.group)::after) {
+    content: "↗";
+    display: inline-block;
+    margin-left: 0.2em;
+    font-size: 0.75em;
+    line-height: 1;
+    text-decoration: none;
+    vertical-align: super;
+  }
+  :global(.blog-content a:not(.group):hover) {
+    color: var(--site-accent-hover);
+  }
   :global(.blog-content h2) {
     font-size: 1.1rem;
     font-weight: 500;
